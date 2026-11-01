@@ -210,7 +210,16 @@
     if (cur && (vis.get(cur) || 0) < 0.5) stop();
   }, { threshold: [0, 0.5, 0.9, 1] });
   medias.forEach(function (m) { io.observe(m); });
+  // マウスのある画面（PC）: カードが横に並ぶので、マウスを載せたカードを流す（止まったときもそのカードを優先）
+  var hov = null;
+  if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    medias.forEach(function (m) {
+      m.addEventListener("mouseenter", function () { hov = m; clearTimeout(timer); timer = setTimeout(function () { if (hov === m) start(m); }, 250); });
+      m.addEventListener("mouseleave", function () { if (hov === m) hov = null; });
+    });
+  }
   function settle() {
+    if (hov && (vis.get(hov) || 0) >= 0.5) { start(hov); return; }
     var best = null, bd = 1e9, mid = window.innerHeight / 2;
     medias.forEach(function (m) {
       if ((vis.get(m) || 0) < 0.9 || m.closest("[data-item]").hidden) return;

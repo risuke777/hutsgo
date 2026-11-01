@@ -13,7 +13,13 @@
 <meta property="og:description" content="{{ self.desc() }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ T.og_locale }}">
-{% if HERO %}<meta property="og:image" content="{{ SITE_URL }}{{ BASE }}/static/img/{{ HERO.file }}.jpg">{% endif %}
+{#- ページの絵（小屋の写真・ルートの 3D の絵・山の写真）。無いページはトップの写真 -#}
+{% if false %}{% block og_image %}{% if HERO %}{{ SITE_URL }}{{ BASE }}/static/img/{{ HERO.file }}.jpg{% endif %}{% endblock %}{% endif %}
+{% set og_img = self.og_image() | trim %}
+{% if og_img %}<meta property="og:image" content="{{ og_img }}">
+<meta name="twitter:card" content="summary_large_image">{% else %}<meta name="twitter:card" content="summary">{% endif %}
+<meta property="og:url" content="{{ SITE_URL }}{{ PREFIX }}{{ page }}">
+<meta property="og:site_name" content="HutsGo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">

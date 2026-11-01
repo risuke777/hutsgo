@@ -1,21 +1,26 @@
 {% extends "base.html" %}
 {% from "_photo.html" import img %}
 {% from "_article_link.html" import article_link %}
+{% from "_faq.html" import faq, crumbs_ld with context %}
 {% set sm = t.profile %}
-{% block title %}{{ T.trail_title.format(name=t.name) }}{% endblock %}
-{% block desc %}{{ T.trail_desc.format(name=t.name, n=t.hut_count) }}{{ t.summary_t }}{% endblock %}
+{% set gr = t.grading %}{% set th = t.start_th %}
+{% set days_t = T.nights.format(n=t.nights_typical, m=t.nights_typical + 1) if t.nights_typical else T.ans_day_trip %}
+{% set walk_t %}{% if t.times_known %}{{ t.total_min | fmt_time }}{% elif t.official_min %}{{ t.official_min | fmt_time }}{% elif t.est %}{{ T.approx }}{{ t.est.total | fmt_time }}{% else %}{{ T.unknown }}{% endif %}{% endset %}
+{% set stay_names = t.stays | map(attribute='short') | list %}
+{% set names_t = (stay_names[:4] | join(T.list_sep)) ~ (T.and_more if stay_names | length > 4 else '') %}
+{% block title %}{{ T.trail_title.format(name=t.name, days=days_t) }}{% endblock %}
+{% block desc %}{{ T.trail_desc.format(name=t.name, days=days_t, time=walk_t, huts=(T.trail_desc_huts.format(n=stay_names | length, names=names_t) if stay_names else '')) }}{% endblock %}
+{% block og_image %}{% if t.poster %}{{ SITE_URL }}{{ BASE }}/static/img/routes/{{ t.id }}.jpg{% endif %}{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ BASE }}/static/plan.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ItemList","name":"{{ t.name }}","itemListOrder":"https://schema.org/ItemListOrderAscending",
- "itemListElement":[{% for s in t.stops if s.hut and not s.again_of %}{"@type":"ListItem","position":{{ loop.index }},"url":"{{ SITE_URL }}{{ PREFIX }}/huts/{{ s.hut.id }}/","name":"{{ s.hut.name }}"}{{ "," if not loop.last }}{% endfor %}]}
-</script>
+{% set ns = namespace(l=[]) %}
+{% for s in t.stops if s.hut and not s.again_of %}{% set ns.l = ns.l + [{"@type": "ListItem", "position": ns.l | length + 1, "url": SITE_URL ~ PREFIX ~ "/huts/" ~ s.hut.id ~ "/", "name": s.hut.name}] %}{% endfor %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "ItemList", "name": t.name, "itemListOrder": "https://schema.org/ItemListOrderAscending", "itemListElement": ns.l} | tojson }}</script>
+{% set cr = [(t.zone.name, t.zone.path)] %}{% if t.range %}{% set cr = cr + [(t.range.name, "/areas/" ~ t.range.slug ~ "/")] %}{% endif %}
+{{ crumbs_ld(cr + [(t.name, "/trails/" ~ t.id ~ "/")]) }}
 {% endblock %}
 {% block body %}
 <article class="trail">
-  {% set gr = t.grading %}{% set th = t.start_th %}
-  {% set days_t = T.nights.format(n=t.nights_typical, m=t.nights_typical + 1) if t.nights_typical else T.ans_day_trip %}
-  {% set walk_t %}{% if t.times_known %}{{ t.total_min | fmt_time }}{% elif t.official_min %}{{ t.official_min | fmt_time }}{% elif t.est %}{{ T.approx }}{{ t.est.total | fmt_time }}{% else %}{{ T.unknown }}{% endif %}{% endset %}
   {#- 最初の画面: 暗い帯に名前と「どこから・どこを通って・どこへ」。山の絵は飾り -#}
   <header class="trail-hero">
     <svg class="trail-scene" viewBox="0 0 390 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -149,8 +154,11 @@
     </section>
   </div>
 
+  {#- 広い画面: 左に地図（3D・断面図・地図。画面に止まる）、右に行程。狭い画面は上から順に -#}
+  <div class="trail-explore">
   <h2 class="sec-h">{{ T.d_map_h }}</h2>
 
+  <div class="trail-viz">
   <div class="trail-actions">
     <div class="viewswitch" role="tablist" aria-label="{{ T.trail_view_switch }}">
       <button type="button" class="viewswitch-btn" role="tab" data-trailview="3d" aria-selected="false" data-trail="{{ t.id }}">{{ T.trail_view_3d }}</button>
@@ -200,7 +208,9 @@
       <p class="quiet profile-note">{% if t.times_known %}{{ T.profile_note }}{% else %}{{ T.profile_note_seq }}{% endif %} {{ T.profile_note_rest }}{% if sm and sm.unverified %} {{ T.profile_note_est.format(names=sm.unverified | unique | join('・' if LANG == 'ja' else ', ')) }}{% endif %}</p>
     </figcaption>
   </figure>
+  </div>
 
+  <div class="trail-side">
   {% if t.photos %}
   <div class="photo-strip">
     {% for p in t.photos[:2] %}
@@ -290,6 +300,8 @@
     {% endif %}
   {% endfor %}
   </ol>
+  </div>
+  </div>
 
   {% if t.articles %}
   <section class="block" aria-labelledby="art-h">
@@ -299,6 +311,16 @@
     </ul>
   </section>
   {% endif %}
+
+  {#- よくある質問（答えは上の数字と同じ。分からない問いは出さない） -#}
+  {% set qa = [] %}
+  {% if walk_t != T.unknown %}{% set _ = qa.append({"q": T.faq_t_time_q.format(name=t.name), "a": T.faq_t_time_a.format(days=days_t, time=walk_t)}) %}{% endif %}
+  {% if th and t.end_th %}{% set _ = qa.append({"q": T.faq_t_start_q.format(name=t.name), "a": T.faq_t_start_a.format(s=th.short, e=t.end_th.short)}) %}{% endif %}
+  {% if stay_names %}{% set _ = qa.append({"q": T.faq_t_huts_q.format(name=t.name), "a": T.faq_t_huts_a.format(n=stay_names | length, names=stay_names | join(T.list_sep))}) %}{% endif %}
+  {% if t.public_modes %}{% set ms = [] %}{% for m in t.public_modes %}{% set _ = ms.append(T['ans_mode_' ~ m]) %}{% endfor %}
+  {% set _ = qa.append({"q": T.faq_t_access_q.format(name=t.name), "a": T.faq_t_access_yes.format(m=ms | join(T.ans_plus)) ~ (T.faq_t_car if t.car_restricted else '')}) %}{% endif %}
+  {% if gr and gr.chip %}{% set _ = qa.append({"q": T.faq_t_grade_q.format(name=t.name), "a": T.faq_t_grade_a.format(g=gr.chip)}) %}{% endif %}
+  {{ faq(qa) }}
 
   <aside class="note">
     <h2>{{ T.trail_note_h }}</h2>

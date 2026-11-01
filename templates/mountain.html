@@ -1,13 +1,23 @@
 {% extends "base.html" %}
 {% from "_route_card.html" import route_card with context %}
-{% block title %}{{ T.mtp_title.format(name=m.name, elev=m.elev | metres) }}{% endblock %}
-{% block desc %}{{ T.mtp_desc.format(name=m.name, elev=m.elev | metres, n=m.trails | length) }}{% endblock %}
+{% from "_faq.html" import faq, crumbs_ld with context %}
+{% set e = m.easiest %}
+{% set e_days = T.nights.format(n=e.nights_typical, m=e.nights_typical + 1) if e.nights_typical else T.ans_day_trip %}
+{% set e_walk %}{% if e.times_known %}{{ e.total_min | fmt_time }}{% elif e.official_min %}{{ e.official_min | fmt_time }}{% elif e.est %}{{ T.approx }}{{ e.est.total | fmt_time }}{% else %}{{ T.unknown }}{% endif %}{% endset %}
+{% set e_start = ((e.start_th or {}).short or T.unknown) | replace('（', '(') %}
+{% set e_start = e_start.split('(')[0] | trim %}
+{% set easy_t = T.mtp_easy.format(start=e_start, days=e_days, time=e_walk) %}
+{% block title %}{{ T.mtp_title.format(name=m.name, elev=m.elev | metres, n=m.trails | length) }}{% endblock %}
+{% block desc %}{{ T.mtp_desc.format(name=m.name, elev=m.elev | metres, n=m.trails | length, easy=easy_t) }}{% endblock %}
+{% block og_image %}{% if m.photo %}{{ SITE_URL }}{{ BASE }}/static/img/{{ m.photo.file }}.jpg{% elif m.poster %}{{ SITE_URL }}{{ BASE }}/static/img/routes/{{ m.poster }}.jpg{% endif %}{% endblock %}
 {% block head %}
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Mountain","name":"{{ m.name_ja }}","alternateName":"{{ m.name_en }}",
- "geo":{"@type":"GeoCoordinates","latitude":{{ m.lat }},"longitude":{{ m.lon }},"elevation":"{{ m.elev }} m"},
- "url":"{{ SITE_URL }}{{ PREFIX }}/mountains/{{ m.id }}/"}
-</script>
+{% set ld = {"@context": "https://schema.org", "@type": "Mountain", "name": m.name_ja if LANG == 'ja' else m.name_en, "alternateName": m.name_en if LANG == 'ja' else m.name_ja,
+             "geo": {"@type": "GeoCoordinates", "latitude": m.lat, "longitude": m.lon, "elevation": m.elev ~ " m"},
+             "url": SITE_URL ~ PREFIX ~ "/mountains/" ~ m.id ~ "/", "description": self.desc()} %}
+{% if m.photo %}{% set _ = ld.update({"image": SITE_URL ~ BASE ~ "/static/img/" ~ m.photo.file ~ ".jpg"}) %}{% endif %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{% set cr = [(m.zone.name, m.zone.path)] %}{% if m.range %}{% set cr = cr + [(m.range.name, "/areas/" ~ m.range.slug ~ "/")] %}{% endif %}
+{{ crumbs_ld(cr + [(m.short, "/mountains/" ~ m.id ~ "/")]) }}
 {% endblock %}
 {% block body %}
 <header class="page-head">
@@ -15,6 +25,8 @@
   <h1>{{ m.name }}</h1>
   <p class="lede">{{ T.mtp_lede.format(elev=m.elev | metres, n=m.trails | length) }}</p>
 </header>
+{#- 広い画面: 写真と説明を横に並べる -#}
+<div class="mt-intro">
 {% if m.photo %}
 <figure class="photo photo-hero">
   <img src="{{ BASE }}/static/img/{{ m.photo.file }}.jpg" srcset="{{ BASE }}/static/img/{{ m.photo.file }}-800.jpg 800w, {{ BASE }}/static/img/{{ m.photo.file }}.jpg 1400w"
@@ -23,6 +35,7 @@
 </figure>
 {% endif %}
 <p class="mt-desc mt-desc-page">{{ m.desc }}{% if m.meta %} <small class="quiet">{{ T.mt_d_src.format(src=m.meta.source_name) }}</small>{% endif %}</p>
+</div>
 
 <section class="route-list" aria-labelledby="mt-routes">
   <h2 id="mt-routes">{{ T.mtp_routes_h.format(name=m.short) }}</h2>
@@ -38,5 +51,14 @@
   </ul>
 </section>
 {% endif %}
+{#- よくある質問（答えはこのページのルート・小屋と同じ値） -#}
+{% set qa = [{"q": T.faq_m_elev_q.format(name=m.short), "a": T.faq_m_elev_a.format(elev=m.elev | metres)}] %}
+{% set day = m.trails | selectattr('nights_typical', 'equalto', 0) | list %}
+{% if day %}{% set d = day[0] %}{% set d_walk %}{% if d.times_known %}{{ d.total_min | fmt_time }}{% elif d.official_min %}{{ d.official_min | fmt_time }}{% elif d.est %}{{ T.approx }}{{ d.est.total | fmt_time }}{% else %}{{ T.unknown }}{% endif %}{% endset %}
+{% set _ = qa.append({"q": T.faq_m_day_q.format(name=m.short), "a": T.faq_m_day_yes.format(route=d.name, time=d_walk)}) %}
+{% else %}{% set _ = qa.append({"q": T.faq_m_day_q.format(name=m.short), "a": T.faq_m_day_no.format(days=e_days)}) %}{% endif %}
+{% if m.trails | length > 1 %}{% set _ = qa.append({"q": T.faq_m_easy_q.format(name=m.short), "a": T.faq_m_easy_a.format(route=e.name, easy=easy_t)}) %}{% endif %}
+{% if m.huts %}{% set hn = m.huts | map(attribute='short') | list %}{% set _ = qa.append({"q": T.faq_m_huts_q.format(name=m.short), "a": T.faq_m_huts_a.format(n=hn | length, names=(hn[:8] | join(T.list_sep)) ~ (T.and_more if hn | length > 8 else ''))}) %}{% endif %}
+{{ faq(qa) }}
 <p class="quiet">{{ T.mtp_note }}</p>
 {% endblock %}

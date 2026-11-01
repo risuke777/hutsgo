@@ -522,6 +522,9 @@ def build_model(lang):
             h["access"].append(th)
         h["trails"] = []
         h["photos"] = [p for p in photos if p["hut_id"] == hid]
+        # ページの絵（og:image・構造化データ）: 小屋の写真、無ければ小屋のまわりの 3D の静止画
+        h["og_img"] = (h["photos"][0]["file"] + ".jpg") if h["photos"] else (
+            f"huts/{hid}.jpg" if (ROOT / "static" / "img" / "huts" / f"{hid}.jpg").exists() else None)
         # the one link a hiker actually needs: official reservation page, else official site
         h["book_url"] = (h["season"] or {}).get("reservation_url") or h["official_url"]
         huts[hid] = h

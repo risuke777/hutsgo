@@ -1,0 +1,24 @@
+{#- よくある質問。ページに出す文と FAQPage（構造化データ）は同じもの。
+    答えはページに出ている事実だけで組み、分からない項目は問いごと出さない（A1: 推測で埋めない）。
+    items: [{"q": 問い, "a": 答え}] -#}
+{% macro faq(items) %}
+{% if items %}
+<section class="block faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">{{ T.faq_h }}</h2>
+  <dl class="faq-list">
+  {% for it in items %}<div><dt>{{ it.q }}</dt><dd>{{ it.a }}</dd></div>
+  {% endfor %}</dl>
+  <p class="quiet">{{ T.faq_note }}</p>
+</section>
+{% set ns = namespace(l=[]) %}
+{% for it in items %}{% set ns.l = ns.l + [{"@type": "Question", "name": it.q, "acceptedAnswer": {"@type": "Answer", "text": it.a}}] %}{% endfor %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG, "mainEntity": ns.l} | tojson }}</script>
+{% endif %}
+{% endmacro %}
+
+{#- パンくず（BreadcrumbList）。crumbs: [(名前, パス)]。最後はこのページ -#}
+{% macro crumbs_ld(crumbs) %}
+{% set ns = namespace(l=[]) %}
+{% for c in crumbs %}{% set ns.l = ns.l + [{"@type": "ListItem", "position": loop.index, "name": c[0], "item": SITE_URL ~ PREFIX ~ c[1]}] %}{% endfor %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": ns.l} | tojson }}</script>
+{% endmacro %}

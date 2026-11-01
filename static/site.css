@@ -789,3 +789,73 @@ h2,h3{font-weight:700}
 .rguide-list li{margin:.35rem 0}
 .rguide-list a{font-size:.78rem;white-space:nowrap}
 .ch-avail{display:inline-block;margin-left:.4rem;padding:0 .4rem;border-radius:3px;background:var(--open-tint);color:var(--open);font-size:.72rem;font-weight:700}
+
+/* =====================================================================
+   2026-11 広い画面（PC）のレイアウト。運営者「PC 画面だと情報量が少なくて面積がもったいない」
+   - 1100px 以上は本文の幅を 720 → 1180px。文章の行の長さは 36em のまま（.lede など）
+   - 一覧（ルート・山・小屋）は 2〜3 列、ルートは「地図（止まる）｜行程」、小屋は「本文｜写真と要点（止まる）」
+   ===================================================================== */
+.hut-sum{display:none}
+@media (min-width:1100px){
+  :root{--w:1180px}
+  /* ルートのカード: 3 列。見出しと注記は全幅 */
+  .route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+  .route-list > :not(.route-card){grid-column:1/-1}
+  .route-list .route-card{margin:0;height:100%}
+  .route-body strong{font-size:1.05rem}
+  .route-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  /* 山のカード: 3 列 */
+  .mt-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* 山のページ: 写真と説明を横に */
+  .mt-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.6rem;align-items:start;margin-bottom:1.2rem}
+  .mt-intro .photo-hero{margin:0}
+  .mt-intro .mt-desc-page{margin:0;font-size:1.02rem}
+  .block .link-list{columns:3;column-gap:2rem}
+  .block .link-list li{break-inside:avoid}
+  /* 山域のページ: 小屋の一覧を 3 列 */
+  .area-hut-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem}
+  /* 条件で探す: 結果を 2 列 */
+  .hut-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}
+  .hut-list .hut-item{margin:0}
+  .photo-band img{aspect-ratio:5/1}
+  /* ルートのページ: 4 つの答えは 2×2 */
+  .decide{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  /* 地図（左・画面に止まる）｜行程（右） */
+  .trail-explore{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .trail-explore > .sec-h{grid-column:1/-1}
+  .trail-viz{position:sticky;top:12px}
+  .trail-viz .trail-actions{margin-top:0}
+  .trail-viz .trail-3dmap{height:clamp(380px,calc(100vh - 230px),680px)}
+  .trail-viz .trail-map{height:clamp(380px,calc(100vh - 170px),720px)}
+  .trail-viz .profile{margin-top:0}
+  .trail-side .plan-bar{margin-top:0}
+  .trail-side .photo-strip{margin-bottom:1rem}
+  /* 小屋のページ: 本文｜写真と要点（右・画面に止まる） */
+  .hut{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:36px;align-items:start}
+  .hut > *{grid-column:1}
+  .hut > .hut-side{grid-column:2;grid-row:1/span 40;position:sticky;top:12px;padding-top:1.5rem}
+  .hut-side .photo{margin:0 0 .9rem}
+  .hut-side .photo img{aspect-ratio:4/3}
+  .hut-sum{display:block;padding:1rem 1.1rem;border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(20,32,27,.08),0 4px 16px rgba(20,32,27,.06)}
+  .hut-sum dl{display:grid;gap:.45rem;margin:0 0 .9rem}
+  .hut-sum dl > div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.6rem;align-items:baseline}
+  .hut-sum dt{font-size:.8rem;color:var(--granite)}
+  .hut-sum dd{margin:0;font-weight:700;line-height:1.45}
+  .hut-sum-cta{display:grid;gap:.45rem}
+  .hut-sum-cta .btn{margin:0;text-align:center}
+  .hut-sum .quiet{margin:.7rem 0 0;font-size:.78rem}
+  /* 見出しの中の大きなボタンは右の列に任せる（同じボタンを 2 か所に出さない） */
+  .hut .page-head .cta-row{display:none}
+  .facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+}
+
+/* よくある質問（AEO）。問いは太字、答えはその下 */
+.faq-list{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.faq-list > div{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.faq-list dt{font-weight:700;line-height:1.5}
+.faq-list dd{margin:.25rem 0 0;color:var(--ink-soft);line-height:1.7;max-width:46em}
+.faq .quiet{margin-top:.6rem;font-size:.78rem}
+@media (min-width:1100px){
+  .faq-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+  .hut .faq-list{grid-template-columns:1fr}
+}
