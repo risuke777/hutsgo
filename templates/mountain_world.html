@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_route_card.html" import route_card with context %}
+{% from "_faq.html" import faq, crumbs_ld with context %}
+{#- 山の記録から作る山（content/mountains/*.json。ドロミテ）。標高は二次情報（Wikidata）、山頂の位置は OpenStreetMap。
+    登る道・時間は公式の出典で確かめるまで載せない（A1）。近くの山小屋は直線距離で並べる（計算だけ。歩く距離ではない） -#}
+{% set area_t = m.area.name if m.area else (m.range.name if m.range else '') %}
+{% block title %}{{ T.mtw_title.format(name=m.name, elev=m.elev | metres, n=m.n_near) }}{% endblock %}
+{% block desc %}{{ m.desc }}{{ T.mtw_desc_tail }}{% endblock %}
+{% block og_image %}{% if m.photo %}{{ SITE_URL }}{{ BASE }}/static/img/{{ m.photo.file }}.jpg{% endif %}{% endblock %}
+{% block head %}
+{% set ld = {"@context": "https://schema.org", "@type": "Mountain", "name": m.name, "alternateName": m.name_local or m.name_en,
+             "geo": {"@type": "GeoCoordinates", "latitude": m.lat, "longitude": m.lon, "elevation": m.elev ~ " m"},
+             "url": SITE_URL ~ PREFIX ~ "/mountains/" ~ m.id ~ "/", "description": self.desc()} %}
+{% if m.photo %}{% set _ = ld.update({"image": SITE_URL ~ BASE ~ "/static/img/" ~ m.photo.file ~ ".jpg"}) %}{% endif %}
+{% if area_t %}{% set _ = ld.update({"containedInPlace": {"@type": "Place", "name": area_t}}) %}{% endif %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{% set cr = [(m.zone.name, m.zone.path)] %}{% if m.range %}{% set cr = cr + [(m.range.name, "/areas/" ~ m.range.slug ~ "/")] %}{% endif %}
+{{ crumbs_ld(cr + [(m.short, "/mountains/" ~ m.id ~ "/")]) }}
+{% endblock %}
+{% block body %}
+<header class="page-head">
+  <p class="crumb"><a href="{{ LB }}{{ m.zone.path }}">{{ m.zone.name }}</a>{% if m.range %} › <a href="{{ LB }}/areas/{{ m.range.slug }}/">{{ m.range.name }}</a>{% endif %}</p>
+  <h1>{{ m.name }}</h1>
+  <p class="lede">{{ T.mtw_lede.format(area=area_t, elev=m.elev | metres) }}{% if m.name_local %} <span class="quiet">{{ m.name_local }}</span>{% endif %}</p>
+</header>
+
+<div class="mt-intro">
+{% if m.photo %}
+<figure class="photo photo-hero">
+  <img src="{{ BASE }}/static/img/{{ m.photo.file }}.jpg" srcset="{{ BASE }}/static/img/{{ m.photo.file }}-800.jpg 800w, {{ BASE }}/static/img/{{ m.photo.file }}.jpg 1400w"
+       sizes="(max-width: 760px) 100vw, 720px" alt="{{ m.photo.alt_t }}" width="1400" height="933" fetchpriority="high">
+  <figcaption>{{ m.photo.caption_t }} <span class="credit">{{ m.photo.credit_t }}{% if m.photo.license %} / <a href="{{ m.photo.source_url }}" rel="noopener">{{ m.photo.license }}（Wikimedia Commons）</a>{% endif %}</span></figcaption>
+</figure>
+{% endif %}
+<div>
+  {% if m.fact %}<p class="mt-desc mt-desc-page">{{ m.fact.t }} <small class="quiet">{{ T.mtw_src.format(src=m.fact.source_name, d=m.fact.checked_on) }}</small></p>{% endif %}
+  <dl class="mtw-facts">
+    <div><dt>{{ T.l_elevation }}</dt><dd>{{ m.elev | metres }}
+      <small class="conf"><span class="dot dot-reported" aria-hidden="true"></span><a href="{{ m.elev_src.url }}" rel="noopener">{{ m.elev_src.name }}</a>{{ T.mtw_second.format(d=m.elev_src.checked_on) }}</small>
+      {% if m.osm_ele and (m.osm_ele - m.elev) | abs >= 5 %}<small>{{ T.mtw_osm_ele.format(e=m.osm_ele | metres) }}</small>{% endif %}</dd></div>
+    {% if m.summit %}<div><dt>{{ T.mtw_summit }}</dt><dd>{{ m.summit }}</dd></div>{% endif %}
+    {% if area_t %}<div><dt>{{ T.mtw_group }}</dt><dd>{{ area_t }}</dd></div>{% endif %}
+    <div><dt>{{ T.mtw_pos }}</dt><dd>{{ '%.4f' | format(m.lat) }}, {{ '%.4f' | format(m.lon) }}<small><a href="{{ m.pos_src.url }}" rel="noopener">{{ m.pos_src.name }}</a></small></dd></div>
+    <div><dt>{{ T.mtw_near_n }}</dt><dd>{{ T.huts_count.format(n=m.n_near) }}<small>{{ T.mtw_near_note }}</small></dd></div>
+  </dl>
+</div>
+</div>
+
+{% if m.near %}
+<section class="block" aria-labelledby="mtw-huts">
+  <h2 id="mtw-huts">{{ T.mtw_huts_h }}</h2>
+  <ul class="mtw-huts">
+    {% for x in m.near %}{% set h = x.h %}{% set s = h.season %}
+    <li><a href="{{ LB }}/huts/{{ h.id }}/"><b>{{ h.name }}</b></a>
+      <span class="mtw-km">{{ T.mtw_km.format(km=x.km) }}</span>
+      <span class="quiet">{% if h.elevation_m %}{{ h.elevation_m | metres }}{{ T.mid }}{% endif %}
+        {%- if s and s.status == 'year_round' %}{{ T.season_year_round }}
+        {%- elif s and s.status == 'open' and s.open_date and s.close_date %}{{ T.h_season }} {{ s.open_date | fmt_date }}{{ T.range }}{{ s.close_date | fmt_date }}
+        {%- elif h.usual and h.usual.label %}{{ T.mtw_usual.format(l=h.usual.label) }}
+        {%- else %}{{ T.h_season }} {{ T.unknown }}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="quiet">{{ T.mtw_huts_note }} <a href="{{ LB }}/plan/">{{ T.plan_link }}</a></p>
+</section>
+{% endif %}
+
+{% if m.trails %}
+<section class="route-list" aria-labelledby="mtw-routes">
+  <h2 id="mtw-routes">{{ T.mtw_routes_h }}</h2>
+  {% for t in m.trails %}{{ route_card(t) }}{% endfor %}
+</section>
+{% endif %}
+
+{#- よくある質問（答えはこのページの値と同じ） -#}
+{% set qa = [{"q": T.faq_m_elev_q.format(name=m.short), "a": T.mtw_faq_elev_a.format(elev=m.elev | metres, src=m.elev_src.name, d=m.elev_src.checked_on)}] %}
+{% if area_t %}{% set _ = qa.append({"q": T.mtw_faq_where_q.format(name=m.short), "a": T.mtw_faq_where_a.format(area=area_t)}) %}{% endif %}
+{% if m.near %}{% set ns = namespace(l=[]) %}{% for x in m.near[:5] %}{% set ns.l = ns.l + [T.mtw_faq_hut_i.format(h=x.h.short, km=x.km)] %}{% endfor %}
+{% set _ = qa.append({"q": T.faq_m_huts_q.format(name=m.short), "a": T.mtw_faq_huts_a.format(n=m.n_near, l=ns.l | join(T.list_sep))}) %}{% endif %}
+{{ faq(qa) }}
+<p class="quiet">{{ T.mtw_note }}</p>
+{% endblock %}

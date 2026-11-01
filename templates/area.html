@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_route_card.html" import route_card with context %}
+{% from "_mt_card.html" import mt_card with context %}
 {#- 山域の入口ページ /areas/<山域>/（docs/REGIONS.md）。ルート・山小屋・山と、その国の決まり（通貨・通報・難易度の区分・道の線）-#}
 {% block title %}{{ T.area_title.format(name=r.name) }}{% endblock %}
 {% block desc %}{{ T.area_desc.format(name=r.name, country=r.country.name, n=trails | length, h=huts | length) }}{% endblock %}
@@ -40,9 +41,9 @@
 {% if mts %}
 <section aria-labelledby="area-mts-h">
   <h2 id="area-mts-h">{{ T.area_mts_h }}</h2>
-  <ul class="link-list">
-    {% for x in mts %}<li><a href="{{ LB }}/mountains/{{ x.id }}/">{{ x.name }}</a> {{ x.elev | metres }}</li>{% endfor %}
-  </ul>
+  <div class="mt-cards">
+    {% for x in mts %}{{ mt_card(x, filter=false) }}{% endfor %}
+  </div>
 </section>
 {% endif %}
 

@@ -1,0 +1,1040 @@
+[
+ {
+  "id": "marmolada",
+  "name_ja": "マルモラーダ",
+  "name_en": "Marmolada",
+  "name_local": "Marmolada / Marmolata / Marmoleda",
+  "area": "marmolada",
+  "summit_ja": "プンタ・ペニア",
+  "summit_en": "Punta Penia",
+  "elevation_m": 3343,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q203241",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3343,
+  "pos": [
+   46.43455,
+   11.85135
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/534251275"
+  },
+  "fact": {
+   "ja": "ドロミテでいちばん高い山。",
+   "en": "The highest mountain in the Dolomites.",
+   "source_name": "Wikipedia「Marmolada」",
+   "source_url": "https://en.wikipedia.org/wiki/Marmolada",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "photo": {
+   "file": "commons/mt_marmolada",
+   "by": "2015 Michael 2015",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Marmolata,_3343m.jpg"
+  }
+ },
+ {
+  "id": "antelao",
+  "name_ja": "アンテラオ",
+  "name_en": "Antelao",
+  "name_local": "Antelao",
+  "area": "cadore",
+  "elevation_m": 3264,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q571759",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3264,
+  "pos": [
+   46.45189,
+   12.2618
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2641912271"
+  },
+  "photo": {
+   "file": "commons/mt_antelao",
+   "by": "Much89",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antelao.jpg"
+  }
+ },
+ {
+  "id": "tofana-di-mezzo",
+  "name_ja": "トファーナ・ディ・メッツォ",
+  "name_en": "Tofana di Mezzo",
+  "name_local": "Tofana di Mezzo / Tofana Seconda",
+  "area": "ampezzo",
+  "elevation_m": 3244,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q24764720",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3244,
+  "pos": [
+   46.55099,
+   12.06549
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26864932"
+  },
+  "photo": {
+   "file": "commons/mt_tofana-di-mezzo",
+   "by": "Ximonic, Simo Räsänen",
+   "license": "CC BY 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Tofana_di_Mezzo_2.JPG"
+  }
+ },
+ {
+  "id": "tofana-di-rozes",
+  "name_ja": "トファーナ・ディ・ロゼス",
+  "name_en": "Tofana di Rozes",
+  "name_local": "Tofana di Rozes / Tofana de Rozes",
+  "area": "ampezzo",
+  "elevation_m": 3225,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q24764881",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3225,
+  "pos": [
+   46.53701,
+   12.05105
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26864933"
+  },
+  "photo": {
+   "file": "commons/mt_tofana-di-rozes",
+   "by": "Clemens Stockner",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tofana_di_Rozes_04.jpg"
+  }
+ },
+ {
+  "id": "monte-cristallo",
+  "name_ja": "モンテ・クリスタッロ",
+  "name_en": "Monte Cristallo",
+  "name_local": "monte Cristallo / Monte Cristallo / Cristallo",
+  "area": "ampezzo",
+  "elevation_m": 3221,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1945814",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3221,
+  "pos": [
+   46.57545,
+   12.20054
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26863840"
+  },
+  "photo": {
+   "file": "commons/mt_monte-cristallo",
+   "by": "Tiia Monto",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cristallo_mountain.jpg"
+  }
+ },
+ {
+  "id": "sorapiss",
+  "name_ja": "ソラピス",
+  "name_en": "Sorapiss",
+  "name_local": "punta Sorapis / Punta Sorapiss",
+  "area": "cadore",
+  "summit_ja": "プンタ・ソラピス",
+  "summit_en": "Punta Sorapiss",
+  "elevation_m": 3205,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q24705615",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3205,
+  "pos": [
+   46.50694,
+   12.21167
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26864383"
+  },
+  "photo": {
+   "file": "commons/mt_sorapiss",
+   "by": "Zavijavah",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sorapis_055.jpg"
+  }
+ },
+ {
+  "id": "civetta",
+  "name_ja": "チヴェッタ",
+  "name_en": "Civetta",
+  "name_local": "Monte Civetta / Civetta / El Zuìta",
+  "area": "civetta_moiazza",
+  "elevation_m": 3220,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1094438",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3220,
+  "pos": [
+   46.38013,
+   12.05335
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26863830"
+  },
+  "photo": {
+   "file": "commons/mt_civetta",
+   "by": "2015 Michael 2015",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monte_Civetta,_3220_m_und_Val_di_Zoldo.jpg"
+  }
+ },
+ {
+  "id": "pelmo",
+  "name_ja": "ペルモ",
+  "name_en": "Monte Pelmo",
+  "name_local": "Pelmo / Monte Pelmo / Pelf",
+  "area": "pelmo_zoldo",
+  "elevation_m": 3168,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1752828",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3172,
+  "pos": [
+   46.41998,
+   12.13473
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26863925"
+  },
+  "photo": {
+   "file": "commons/mt_pelmo",
+   "by": "2015 Michael 2015",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monte_Pelmo_3168_m,_2015-11-04.jpg"
+  }
+ },
+ {
+  "id": "piz-boe",
+  "name_ja": "ピッツ・ボエ",
+  "name_en": "Piz Boè",
+  "name_local": "Piz Boè / Piz Boé",
+  "area": "sella",
+  "elevation_m": 3152,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1478439",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3152,
+  "pos": [
+   46.50892,
+   11.8283
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/307292232"
+  },
+  "photo": {
+   "file": "commons/mt_piz-boe",
+   "by": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Marmolada_%2B_Sellaronda_tour_33.jpg"
+  }
+ },
+ {
+  "id": "sass-pordoi",
+  "name_ja": "サス・ポルドイ",
+  "name_en": "Sass Pordoi",
+  "name_local": "Sasso Pordoi / Sass Pordoi / Sas Pordoi",
+  "area": "sella",
+  "elevation_m": 2950,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2225709",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2950,
+  "pos": [
+   46.50073,
+   11.80799
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3452775202"
+  },
+  "photo": {
+   "file": "commons/mt_sass-pordoi",
+   "by": "Alexander Hoernigk",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dolomiten_Sella_Sass_Pordoi-2017-09-23-16-14-16.jpg"
+  }
+ },
+ {
+  "id": "sassolungo",
+  "name_ja": "サッソルンゴ（ランコーフェル）",
+  "name_en": "Sassolungo (Langkofel)",
+  "name_local": "Sassolungo / Langkofel / Saslonch",
+  "area": "sassolungo",
+  "elevation_m": 3181,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1805312",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3181,
+  "pos": [
+   46.52494,
+   11.73531
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1838701719"
+  },
+  "photo": {
+   "file": "commons/mt_sassolungo",
+   "by": "Giovanni Cioli",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Alpe_Di_Siusi_Dolomites_(80446477).jpeg"
+  }
+ },
+ {
+  "id": "sasso-piatto",
+  "name_ja": "サッソ・ピアット（プラットコーフェル）",
+  "name_en": "Sasso Piatto (Plattkofel)",
+  "name_local": "Sassopiatto / Plattkofel / Sas Plat",
+  "area": "sassolungo",
+  "elevation_m": 2964,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q365711",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2958,
+  "pos": [
+   46.51414,
+   11.71578
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/307292644"
+  },
+  "photo": {
+   "file": "commons/mt_sasso-piatto",
+   "by": "Fafner",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Plattkofel_Abends.jpg"
+  }
+ },
+ {
+  "id": "sass-rigais",
+  "name_ja": "サス・リガイス",
+  "name_en": "Sass Rigais",
+  "name_local": "Sass Rigais / Sas Rigais",
+  "area": "puez_odle",
+  "elevation_m": 3025,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1935898",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3025,
+  "pos": [
+   46.60929,
+   11.76682
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/307297650"
+  },
+  "photo": {
+   "file": "commons/mt_sass-rigais",
+   "by": "Fabio_Antoniazzi_75",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:39040_Villn%C3%B6%C3%9F,_Province_of_Bolzano_-_South_Tyrol,_Italy_-_panoramio_(5).jpg"
+  }
+ },
+ {
+  "id": "seceda",
+  "name_ja": "セチェーダ",
+  "name_en": "Seceda",
+  "name_local": "Seceda / Secëda",
+  "area": "puez_odle",
+  "elevation_m": 2519,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2263528",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2519,
+  "pos": [
+   46.60059,
+   11.72578
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/457032496"
+  },
+  "photo": {
+   "file": "commons/mt_seceda",
+   "by": "Neuropape",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Arcobaleno_sul_Seceda.jpg"
+  }
+ },
+ {
+  "id": "sass-de-putia",
+  "name_ja": "サス・デ・プティア（ペイトラーコーフェル）",
+  "name_en": "Sass de Putia (Peitlerkofel)",
+  "name_local": "Sass de Putia / Peitlerkofel / Sas de Pütia",
+  "area": "puez_odle",
+  "elevation_m": 2875,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2067685",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2875,
+  "pos": [
+   46.65886,
+   11.82053
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/313974459"
+  },
+  "photo": {
+   "file": "commons/mt_sass-de-putia",
+   "by": "2015 Michael 2015",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Peitlerkofel,_2875_m.jpg"
+  }
+ },
+ {
+  "id": "sassongher",
+  "name_ja": "サソンゲル",
+  "name_en": "Sassongher",
+  "name_local": "Sassongher",
+  "area": "puez_odle",
+  "elevation_m": 2665,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1263458",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2665,
+  "pos": [
+   46.56794,
+   11.8643
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/507117680"
+  },
+  "photo": {
+   "file": "commons/mt_sassongher",
+   "by": "Tiia Monto",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Calfosch_and_Sassongher.jpg"
+  }
+ },
+ {
+  "id": "tre-cime-di-lavaredo",
+  "name_ja": "トレ・チーメ・ディ・ラヴァレード",
+  "name_en": "Tre Cime di Lavaredo",
+  "name_local": "Tre Cime di Lavaredo / Drei Zinnen / Trëi Pizes",
+  "area": "sesto_dolomites",
+  "summit_ja": "チーマ・グランデ",
+  "summit_en": "Cima Grande",
+  "elevation_m": 2999,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1257207",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2999,
+  "pos": [
+   46.61944,
+   12.30254
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11050889060"
+  },
+  "photo": {
+   "file": "commons/mt_tre-cime-di-lavaredo",
+   "by": "sambuco",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lavaredo.jpg"
+  }
+ },
+ {
+  "id": "monte-paterno",
+  "name_ja": "モンテ・パテルノ（パテルンコーフェル）",
+  "name_en": "Monte Paterno (Paternkofel)",
+  "name_local": "Monte Paterno / Paternkofel",
+  "area": "sesto_dolomites",
+  "elevation_m": 2744,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q681749",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2744,
+  "pos": [
+   46.63041,
+   12.31518
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/307298892"
+  },
+  "photo": {
+   "file": "commons/mt_monte-paterno",
+   "by": "Günter Seggebäing",
+   "license": "CC BY-SA 2.0 de",
+   "page": "https://commons.wikimedia.org/wiki/File:Paternkofel.jpg"
+  }
+ },
+ {
+  "id": "monte-piana",
+  "name_ja": "モンテ・ピアーナ",
+  "name_en": "Monte Piana",
+  "name_local": "Monte Piana",
+  "area": "sesto_dolomites",
+  "elevation_m": 2324,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q872637",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2324,
+  "pos": [
+   46.61586,
+   12.24267
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1886594527"
+  },
+  "photo": {
+   "file": "commons/mt_monte-piana",
+   "by": "Riotforlife",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:100_mm_Skoda_Gebirgshaubitze_M16_-_Monte_Piana.jpg"
+  }
+ },
+ {
+  "id": "cimon-della-pala",
+  "name_ja": "チモン・デッラ・パーラ",
+  "name_en": "Cimon della Pala",
+  "name_local": "Cimon della Pala",
+  "area": "pale",
+  "elevation_m": 3184,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2523107",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3184,
+  "pos": [
+   46.28491,
+   11.82397
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/722739688"
+  },
+  "photo": {
+   "file": "commons/mt_cimon-della-pala",
+   "by": "Ximonic (Simo Räsänen)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cima_di_Vezzana_and_Cimon_della_Pala,_San_Martino_di_Castrozza,_Trentino-Alto_Adige,_Italy,_2025_October.jpg"
+  }
+ },
+ {
+  "id": "cima-della-vezzana",
+  "name_ja": "チーマ・デッラ・ヴェッツァーナ",
+  "name_en": "Cima della Vezzana",
+  "name_local": "Vezzana / Cima di Vezzana",
+  "area": "pale",
+  "elevation_m": 3192,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1092027",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3192,
+  "pos": [
+   46.28991,
+   11.82974
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26862698"
+  },
+  "photo": {
+   "file": "commons/mt_cima-della-vezzana",
+   "by": "Svíčková",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Vezzana_from_Rolle.JPG"
+  }
+ },
+ {
+  "id": "croda-rossa-d-ampezzo",
+  "name_ja": "クローダ・ロッサ・ダンペッツォ",
+  "name_en": "Croda Rossa d'Ampezzo",
+  "name_local": "Croda Rossa d'Ampezzo / Hohe Gaisl / Crep Checio",
+  "area": "braies_fanes",
+  "elevation_m": 3146,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q3506451",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 3140,
+  "pos": [
+   46.63406,
+   12.14467
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2025350016"
+  },
+  "photo": {
+   "file": "commons/mt_croda-rossa-d-ampezzo",
+   "by": "Svíčková",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hohe_Gaisl_from_Auronzo_hut.JPG"
+  }
+ },
+ {
+  "id": "picco-di-vallandro",
+  "name_ja": "ピッコ・ディ・ヴァッランドロ（デュレンシュタイン）",
+  "name_en": "Picco di Vallandro (Dürrenstein)",
+  "name_local": "Picco di Vallandro / Dürrenstein",
+  "area": "braies_fanes",
+  "elevation_m": 2839,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q446034",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2839,
+  "pos": [
+   46.67251,
+   12.18555
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26864251"
+  },
+  "photo": {
+   "file": "commons/mt_picco-di-vallandro",
+   "by": "STirol",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BCrrenstein_Gipfelkreuz.jpg"
+  }
+ },
+ {
+  "id": "croda-del-becco",
+  "name_ja": "クローダ・デル・ベッコ（ゼーコーフェル）",
+  "name_en": "Croda del Becco (Seekofel)",
+  "name_local": "Croda del Becco / Seekofel / Sas de Porta",
+  "area": "braies_fanes",
+  "elevation_m": 2810,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q446041",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2810,
+  "pos": [
+   46.67499,
+   12.07264
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/470624091"
+  },
+  "photo": {
+   "file": "commons/mt_croda-del-becco",
+   "by": "STirol",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pragser_Wildsee_und_Seekofel_1.jpg"
+  }
+ },
+ {
+  "id": "lagazuoi",
+  "name_ja": "ラガツォイ",
+  "name_en": "Lagazuoi",
+  "name_local": "Lagazuoi / Lagació",
+  "area": "ampezzo",
+  "summit_ja": "ピッコロ・ラガツォイ",
+  "summit_en": "Piccolo Lagazuoi",
+  "elevation_m": 2778,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q3825542",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2778,
+  "pos": [
+   46.5296,
+   12.00334
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1826356369"
+  },
+  "photo": {
+   "file": "commons/mt_lagazuoi",
+   "by": "Clemens Stockner",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Lagazuoi1.JPG"
+  }
+ },
+ {
+  "id": "nuvolau",
+  "name_ja": "ヌヴォラウ",
+  "name_en": "Nuvolau",
+  "name_local": "Monte Nuvolau / Nuvolau",
+  "area": "ampezzo",
+  "elevation_m": 2574,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1945868",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2574,
+  "pos": [
+   46.49528,
+   12.04557
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3681756367"
+  },
+  "photo": {
+   "file": "commons/mt_nuvolau",
+   "by": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monte_Nuvolau_2.jpg"
+  }
+ },
+ {
+  "id": "averau",
+  "name_ja": "アヴェラウ",
+  "name_en": "Averau",
+  "name_local": "Averau / Monte Averau",
+  "area": "ampezzo",
+  "elevation_m": 2649,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2012568",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2648,
+  "pos": [
+   46.50055,
+   12.0374
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3681756365"
+  },
+  "photo": {
+   "file": "commons/mt_averau",
+   "by": "Ximonic (Simo Räsänen)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Averau_from_Fedare_at_Passo_Giau,_Belluno,_Veneto,_Italy,_2025_October.jpg"
+  }
+ },
+ {
+  "id": "cinque-torri",
+  "name_ja": "チンクエ・トッリ",
+  "name_en": "Cinque Torri",
+  "name_local": "Cinque Torri / Cinch Tors",
+  "area": "ampezzo",
+  "summit_ja": "トッレ・グランデ",
+  "summit_en": "Torre Grande",
+  "elevation_m": 2361,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q933666",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2361,
+  "pos": [
+   46.50908,
+   12.05187
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/899332740"
+  },
+  "photo": {
+   "file": "commons/mt_cinque-torri",
+   "by": "Luca Sartoni",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cortina_(50162425826).jpg"
+  }
+ },
+ {
+  "id": "catinaccio",
+  "name_ja": "カティナッチョ（ローゼンガルテン）",
+  "name_en": "Catinaccio (Rosengarten)",
+  "name_local": "Cima Catinaccio / Rosengartenspitze / Ciadenac",
+  "area": "catinaccio",
+  "summit_ja": "チーマ・カティナッチョ",
+  "summit_en": "Cima Catinaccio",
+  "elevation_m": 2981,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q2167131",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2981,
+  "pos": [
+   46.45415,
+   11.62162
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2194879257"
+  },
+  "photo": {
+   "file": "commons/mt_catinaccio",
+   "by": "Ximonic (Simo Räsänen)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cima_Catinaccio_from_Nigerpass,_Salto-Sciliar,_Trentino-Alto_Adige,_Italy,_2025_October.jpg"
+  }
+ },
+ {
+  "id": "sciliar",
+  "name_ja": "シリアール（シュレルン）",
+  "name_en": "Sciliar (Schlern)",
+  "name_local": "Sciliar / Schlern / Scilier",
+  "area": "catinaccio",
+  "summit_ja": "モンテ・ペッツ",
+  "summit_en": "Monte Petz",
+  "elevation_m": 2563,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q264772",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "pos": [
+   46.515,
+   11.57556
+  ],
+  "pos_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q264772"
+  },
+  "photo": {
+   "file": "commons/mt_sciliar",
+   "by": "Bungert55",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:20140929_Schlern_2.JPG"
+  }
+ },
+ {
+  "id": "latemar",
+  "name_ja": "ラテマール",
+  "name_en": "Latemar",
+  "name_local": "Latemar",
+  "area": "fiemme_lagorai",
+  "summit_ja": "チモン・デル・ラテマール",
+  "summit_en": "Cimon del Latemar",
+  "elevation_m": 2842,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q174610",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2842,
+  "pos": [
+   46.38107,
+   11.57504
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/286281497"
+  },
+  "photo": {
+   "file": "commons/mt_latemar",
+   "by": "Hiroki Ogawa",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2,842m_Latemar_1,520m_Lago_di_Carezza_Italy_-_panoramio_(1).jpg"
+  }
+ },
+ {
+  "id": "col-di-lana",
+  "name_ja": "コル・ディ・ラーナ",
+  "name_en": "Col di Lana",
+  "name_local": "Col di Lana",
+  "elevation_m": 2462,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q428308",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2452,
+  "pos": [
+   46.49666,
+   11.95935
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/914121981"
+  },
+  "photo": {
+   "file": "commons/mt_col-di-lana",
+   "by": "2015 Michael 2015",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Col_di_Lana,_2462_m,_links_und_Monte_Sief,_2424_m.jpg"
+  }
+ },
+ {
+  "id": "moiazza",
+  "name_ja": "モイアッツァ",
+  "name_en": "Moiazza",
+  "name_local": "Moiazza",
+  "area": "civetta_moiazza",
+  "summit_ja": "モイアッツァ・スッド",
+  "summit_en": "Moiazza Sud",
+  "elevation_m": 2878,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q3860159",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2878,
+  "pos": [
+   46.3383,
+   12.05797
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2951279991"
+  },
+  "photo": {
+   "file": "commons/mt_moiazza",
+   "by": "Albertagort (it.wikipedia)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Moiazzadasud.JPG"
+  }
+ },
+ {
+  "id": "monte-rite",
+  "name_ja": "モンテ・リーテ",
+  "name_en": "Monte Rite",
+  "name_local": "Monte Rite",
+  "elevation_m": 2183,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1231982",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2183,
+  "pos": [
+   46.38453,
+   12.25787
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26863950"
+  },
+  "photo": {
+   "file": "commons/mt_monte-rite",
+   "by": "MikeySol",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Felssturz_am_Monte_Rite.jpg"
+  }
+ },
+ {
+  "id": "schiara",
+  "name_ja": "スキアーラ",
+  "name_en": "Schiara",
+  "name_local": "Monte Schiara / Schiara / Mont Schiara",
+  "area": "dolomiti_bellunesi",
+  "elevation_m": 2565,
+  "elevation_src": {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q3861991",
+   "checked_on": "2026-11-01",
+   "confidence": "reported"
+  },
+  "osm_ele": 2565,
+  "pos": [
+   46.23,
+   12.18222
+  ],
+  "pos_src": {
+   "name": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26863488"
+  },
+  "photo": {
+   "file": "commons/mt_schiara",
+   "by": "Matzele",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Schiara_%26_Pelf.JPG"
+  }
+ }
+]

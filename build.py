@@ -1011,6 +1011,61 @@ def build_model(lang):
         m["stays_json"] = json.dumps([[(h["season"] or {}).get("status"), (h["season"] or {}).get("open_date"),
                                        (h["season"] or {}).get("close_date")] for h in m["huts"]], separators=(",", ":"))
 
+    # 山の記録から作る山（content/mountains/<山域>.json。2026-11 ドロミテの 35 山）。
+    # 日本の山はルートの通過点から作るが、こちらは山そのものの記録: 標高は二次情報（Wikidata）、山頂の位置は OSM。
+    # 登る道・時間は公式の出典で確かめるまで載せない（A1）。代わりに、この DB の山小屋を直線距離の近い順に並べる（計算だけ）
+    for _f in sorted((ROOT / "content" / "mountains").glob("*.json")):
+        _rng = ranges.get(_f.stem)
+        for r in json.loads(_f.read_text(encoding="utf-8")):
+            pos = r["pos"]
+            near = []
+            for h in huts.values():
+                if h.get("lat") is None or h["range_id"] != _f.stem:
+                    continue
+                dkm = _hav_m(pos, (h["lat"], h["lon"])) / 1000
+                if dkm <= 6:
+                    near.append(dict(h=h, km=round(dkm, 1)))
+            near.sort(key=lambda x: x["km"])
+            # 山群: 記録にあるときだけ（近くの小屋から決めると、山と違う山群になることがある）
+            area = areas.get(r.get("area"))
+            # このあたりを通るルート: 通過点のどれかが山頂から 2.5km 以内
+            near_t = []
+            for t in trails:
+                if (t.get("range") or {}).get("id") != _f.stem:
+                    continue
+                pts = [(x.get("lat"), x.get("lon")) for st in t["stops"] for x in (st.get("hut"), st.get("trailhead"), st) if x and x.get("lat") is not None]
+                if any(_hav_m(pos, q) <= 2500 for q in pts):
+                    near_t.append(t)
+            ph = r.get("photo")
+            photo = None
+            if ph:
+                name_t = r["name_ja"] if lang == "ja" else r["name_en"]
+                photo = dict(file=ph["file"], alt_t=name_t, caption_t=name_t, license=ph["license"], source_url=ph["page"],
+                             credit_t=T.photo_credit.format(who=ph["by"]) if ph.get("by") else "")
+            fact = r.get("fact")
+            m = dict(id=r["id"], name_ja=r["name_ja"], name_en=r["name_en"], name_local=r.get("name_local"), world=True,
+                     elev=r["elevation_m"], elev_src=r["elevation_src"], osm_ele=r.get("osm_ele"), lat=pos[0], lon=pos[1], pos_src=r["pos_src"],
+                     summit=(r.get("summit_ja") if lang == "ja" else r.get("summit_en")), fact=fact and dict(fact, t=fact["ja"] if lang == "ja" else fact["en"]),
+                     range=_rng, zone=(_rng or {}).get("zone") or zones[HOME_ZONE[lang]], area=area, meta=None, photo=photo, poster=None,
+                     minor=False, easiest=None, trails=near_t, near=near[:12], n_near=len(near), huts=[x["h"] for x in near])
+            m["name"] = m["short"] = r["name_ja"] if lang == "ja" else r["name_en"]
+            parts = [fact["ja"] if lang == "ja" else fact["en"]] if fact else []
+            parts.append(T.mtw_d_where.format(area=area["name"] if area else (_rng or {}).get("name", ""), elev=metres(m["elev"])))
+            if near:
+                n0 = near[0]
+                parts.append(T.mtw_d_near.format(n=len(near), hut=n0["h"]["short"], km=n0["km"]))
+            m["desc"] = "".join(parts)
+            m["routes_json"], m["seasons_json"] = "[]", "[]"
+            m["stays_json"] = json.dumps([[(x["h"]["season"] or {}).get("status"), (x["h"]["season"] or {}).get("open_date"),
+                                           (x["h"]["season"] or {}).get("close_date")] for x in near], separators=(",", ":"))
+            assert r["id"] not in mountains, f"山の id が重なっている: {r['id']}"
+            mountains[r["id"]] = m
+            for x in near:
+                x["h"].setdefault("near_mts", []).append(dict(m=m, km=x["km"]))
+    for h in huts.values():
+        if h.get("near_mts"):
+            h["near_mts"].sort(key=lambda x: x["km"])
+
     client = [{
         "id": h["id"], "name": h["name"], "type": h["type_label"],
         "area": h["area"]["name"] if h["area"] else "", "area_id": h["sub_area_id"],
@@ -1260,7 +1315,8 @@ for lang, prefix in LOCALES:
     # ほかの地方の入口 /areas/<地方>/（トップと同じ作り: 山域・探す・ルート）
     for zg in _others:
         write(f"{d}areas/{zg['zone']['slug']}/index.html", "zone.html", page=zg["zone"]["path"], zg=zg, z=zg["zone"],
-              trails=zg["trails"], ranges=zg["ranges"], other_zones=[x for x in zone_groups if x is not zg], **g)
+              trails=zg["trails"], ranges=zg["ranges"], other_zones=[x for x in zone_groups if x is not zg],
+              mts=sorted([x for x in m["mountains"].values() if x["zone"]["id"] == zg["zone"]["id"]], key=lambda x: -x["elev"]), **g)
     for r, r_trails, r_huts, r_mts in _area_pages:
         write(f"{d}areas/{r['slug']}/index.html", "area.html", page=f"/areas/{r['slug']}/", r=r,
               trails=r_trails, huts=r_huts, mts=r_mts, any_osm=any(t["osm"] for t in r_trails), **g)
@@ -1274,7 +1330,8 @@ for lang, prefix in LOCALES:
     write(f"{d}mountains/index.html", "mountains.html", page="/mountains/", mountains=_mts, n_routes=len(trails_l),
           ranges=[x["range"] for x in sorted(_groups.values(), key=lambda x: -len(x["mts"])) if x["range"]["id"] != "other"], **g)
     for _m in m["mountains"].values():
-        write(f"{d}mountains/{_m['id']}/index.html", "mountain.html", page=f"/mountains/{_m['id']}/", m=_m, **g)
+        write(f"{d}mountains/{_m['id']}/index.html", "mountain_world.html" if _m.get("world") else "mountain.html",
+              page=f"/mountains/{_m['id']}/", m=_m, **g)
     # 小屋をさがす（料金は円）: いつもの地方の小屋だけ。ほかの地方の小屋は山域の入口ページに並ぶ
     _home_hut_ids = {h["id"] for h in _home["huts"]}
     _home_rids = {r["id"] for r in _home["ranges"]}
@@ -1376,7 +1433,7 @@ for lang, prefix in LOCALES:
         + [f"{prefix}/areas/"] + [f"{prefix}/areas/{r['slug']}/" for r in _ranges] \
         + [f"{prefix}{zg['zone']['path']}" for zg in _others] \
         + [f"{prefix}/huts/{h['id']}/" for h in huts_l] \
-        + [f"{prefix}/trails/{t['id']}/" for t in trails_l]
+        + [f"{prefix}/trails/{t['id']}/" for t in trails_l]         + [f"{prefix}/mountains/"] + [f"{prefix}/mountains/{x}/" for x in m["mountains"]]   # 2026-11 まで山のページが漏れていた
 
 # sitemap with hreflang pairs so Google serves the right language
 def alt_links(u):

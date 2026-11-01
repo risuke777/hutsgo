@@ -215,6 +215,16 @@
   </section>
   {% endif %}
 
+  {% if h.near_mts %}
+  <section class="block" aria-labelledby="nearmt-h">
+    <h2 id="nearmt-h">{{ T.h_near_mts }}</h2>
+    <ul class="link-list">
+      {% for x in h.near_mts[:8] %}<li><a href="{{ LB }}/mountains/{{ x.m.id }}/">{{ x.m.name }}</a> <span class="quiet">{{ x.m.elev | metres }}{{ T.mid }}{{ T.mtw_km.format(km=x.km) }}</span></li>{% endfor %}
+    </ul>
+    <p class="quiet">{{ T.h_near_mts_note }}</p>
+  </section>
+  {% endif %}
+
   {% if h.articles %}
   <section class="block" aria-labelledby="art-h">
     <h2 id="art-h">{{ T.articles_related_h }}</h2>

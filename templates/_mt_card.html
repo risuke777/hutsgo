@@ -1,0 +1,18 @@
+{#- 山のカード（山から探す・地方の入口・山域のページ）。filter=false のときは絞り込みの対象にしない（ルートの絞り込みしかないページ） -#}
+{% macro mt_card(m, filter=true) %}
+  <a class="mt-card"{% if filter %} data-item{% endif %} href="{{ LB }}/mountains/{{ m.id }}/" data-q="{{ m.name_ja }} {{ m.name_en }}" data-routes="{{ m.routes_json }}"
+     data-range="{{ m.range.id if m.range else '' }}" data-meizan="{{ m.meta.meizan if m.meta and m.meta.meizan else '' }}" data-minor="{{ 1 if m.minor else 0 }}" data-season="{{ m.seasons_json }}" data-stays="{{ m.stays_json }}">
+    <div class="mt-media">
+      {% if m.photo %}<img src="{{ BASE }}/static/img/{{ m.photo.file }}-800.jpg" alt="{{ m.photo.alt_t }}" width="800" height="533" loading="lazy" decoding="async">
+      <span class="mt-credit">{{ m.photo.credit_t }}{% if m.photo.license %} / {{ m.photo.license }}{% endif %}</span>
+      {% elif m.poster %}<img src="{{ BASE }}/static/img/routes/{{ m.poster }}.jpg" alt="{{ T.route_poster_alt.format(name=m.name) }}" width="720" height="720" loading="lazy" decoding="async">
+      <span class="mt-credit">{{ T.route_poster_attr }}</span>{% endif %}
+    </div>
+    <div class="mt-body">
+      <p class="mt-tags">{{ m.area.name if m.world and m.area else (m.range.name if m.range else '') }}{% if m.meta and m.meta.meizan %}<span class="mt-meizan">{{ T['meizan_' ~ m.meta.meizan] }}</span>{% endif %}</p>
+      <p class="mt-name"><strong>{{ m.name }}</strong><span class="mt-elev">{{ m.elev | metres }}</span></p>
+      <p class="mt-desc">{{ m.desc }}</p>
+      <p class="route-now" hidden></p>
+    </div>
+  </a>
+{% endmacro %}

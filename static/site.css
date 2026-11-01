@@ -859,3 +859,18 @@ h2,h3{font-weight:700}
   .faq-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
   .hut .faq-list{grid-template-columns:1fr}
 }
+
+/* 山の記録から作る山（ドロミテ）: 基本情報の表と、近くの山小屋（直線距離の近い順） */
+.mtw-facts{display:grid;gap:.5rem;margin:0;padding:.9rem 1rem;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mtw-facts > div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:.8rem;align-items:baseline}
+.mtw-facts dt{font-size:.8rem;color:var(--granite)}
+.mtw-facts dd{margin:0;font-weight:700;line-height:1.5}
+.mtw-facts dd small{display:block;font-weight:400;font-size:.75rem}
+.mtw-facts dd small.conf{display:inline-flex;align-items:center;gap:.25rem;margin-left:.4rem}
+.mtw-huts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mtw-huts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.mtw-huts .mtw-km{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.mtw-huts .quiet{grid-column:1/-1;font-size:.82rem}
+@media (min-width:1100px){
+  .mtw-huts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+}
