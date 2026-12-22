@@ -348,6 +348,16 @@ STRINGS = {
     "hut_desc_wait":    ("の2027年の営業期間・予約開始は、まだ確認できていません。2026年の実績: 営業{p}。",
                          ": 2027 dates and booking are not confirmed yet. In 2026 it was open {p}. "),
     "hut_desc_opens":   ("2026年の予約受付: {o}。", "2026 booking: {o}. "),
+    # 英語版・日本の外の小屋の題（2026-12）。「rifugio 〇〇 mountain hut official website」型の検索が多い（Search Console 11/07〜12/04）。
+    # HutsGo が公式サイトだと読めないよう「link」と書き、載っている連絡手段だけを並べる（A1）
+    "hut_title_book":   ("{name}の予約方法（{w}）{y} | HutsGo", "{name} — how to book: {w}{y} | HutsGo"),
+    "hut_way_site":     ("公式サイト", "official website link"),
+    "hut_way_form":     ("予約サイト", "booking site"),
+    "hut_way_email":    ("メール", "email"),
+    "hut_way_phone":    ("電話", "phone"),
+    "hut_title_y":      ("【{y}年】", " ({y} dates)"),
+    "hut_title_y_wait": ("【2027年・2026年の実績】", " (2027 season, 2026 dates)"),
+    "hut_desc_site":    ("公式サイト: {u}。", "Official website: {u}. "),
     "hut_sum_y":        ("{y}年の営業", "{y} season"),
     "hut_opens_y":      ("{y}年の予約受付", "{y} booking opened"),
     "faq_h_next_q":     ("{name}の2027年の予約はいつから？", "When does booking for {name} open for 2027?"),

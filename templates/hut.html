@@ -27,8 +27,20 @@
 {% set sn = h.season_next %}
 {% set wait_next = s and s.status == 'open' and s.close_date and s.close_date < TODAY and not (sn and (sn.open_date or sn.close_date)) %}
 {% set where_t = T.hut_where.format(area=area_t, elev=h.elevation_m | metres) if h.elevation_m and area_t else '' %}
-{% block title %}{{ (T.hut_title_wait if wait_next else T.hut_title).format(name=h.name, where=where_t) }}{% endblock %}
-{% block desc %}{{ T.hut_desc_head.format(name=h.name, area=area_t, elev=h.elevation_m | metres) if h.elevation_m and area_t else h.name }}
+{#- 英語版の日本の外の小屋: 「rifugio 〇〇 official website」で探される（Search Console 2026-12）。題は予約の手段を先に、
+    説明は公式サイトのドメインを先に。並べるのはこのページに載っている手段だけ -#}
+{% set book_first = world and LANG == 'en' %}
+{% set bw = [] %}
+{% if h.official_url %}{% set _ = bw.append(T.hut_way_site) %}{% endif %}
+{% if h.channels | selectattr('kind', 'in', ['web', 'form']) | list or (s and s.reservation_url) %}{% set _ = bw.append(T.hut_way_form) %}{% endif %}
+{% if h.channels | selectattr('kind', 'equalto', 'email') | list %}{% set _ = bw.append(T.hut_way_email) %}{% endif %}
+{% if s and s.reservation_phone %}{% set _ = bw.append(T.hut_way_phone) %}{% endif %}
+{% set site_host = (h.official_url or '') | replace('https://', '') | replace('http://', '') | replace('www.', '') %}
+{% block title %}
+  {%- if book_first and bw %}{{ T.hut_title_book.format(name=h.name, w=bw | join(', '), y=(T.hut_title_y_wait if wait_next else (T.hut_title_y.format(y=2026) if period_t else ''))) }}
+  {%- else %}{{ (T.hut_title_wait if wait_next else T.hut_title).format(name=h.name, where=where_t) }}{% endif %}{% endblock %}
+{% block desc %}{% if book_first and site_host %}{{ T.hut_desc_site.format(u=site_host.rstrip('/')) }}{% endif %}
+  {{- T.hut_desc_head.format(name=h.name, area=area_t, elev=h.elevation_m | metres) if h.elevation_m and area_t else h.name }}
   {%- if wait_next %}{{ T.hut_desc_wait.format(p=period_t) }}{% if s.opens %}{{ T.hut_desc_opens.format(o=s.opens.rstrip('。.')) }}{% endif %}
   {%- else %}{{ T.hut_desc_season.format(p=period_t) if period_t else T.hut_desc_noseason }}{% endif %}
   {%- if h.price_two %}{{ T.hut_desc_price.format(l=h.price_two.label, p=(h.price_two.price_jpy | money(h.price_two.currency)) ~ ('+' if h.price_two.is_from_price else '')) }}{% endif %}
