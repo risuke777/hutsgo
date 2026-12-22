@@ -26,6 +26,8 @@
     1〜3 月は「〇〇小屋 2027」で探される。2027 年の値は推測で書かない（A1）。判定はビルドした日（TODAY） -#}
 {% set sn = h.season_next %}
 {% set wait_next = s and s.status == 'open' and s.close_date and s.close_date < TODAY and not (sn and (sn.open_date or sn.close_date)) %}
+{#- 投稿で 2027 年の予約を聞くか: 翌年の営業日がまだ入っていない小屋すべて（今年の営業日が分からない小屋も含む） -#}
+{% set ask_next = not (sn and (sn.open_date or sn.close_date)) %}
 {% set where_t = T.hut_where.format(area=area_t, elev=h.elevation_m | metres) if h.elevation_m and area_t else '' %}
 {#- 英語版の日本の外の小屋: 「rifugio 〇〇 official website」で探される（Search Console 2026-12）。題は予約の手段を先に、
     説明は公式サイトのドメインを先に。並べるのはこのページに載っている手段だけ -#}
@@ -277,7 +279,7 @@
     <div class="contrib" id="contrib" hidden>
       <form class="contrib-form" data-contrib data-hut="{{ h.id }}">
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
-        <label class="contrib-body">{{ T.contrib_body_wait if wait_next else T.contrib_body }}<textarea name="body" rows="3" maxlength="1000" placeholder="{{ T.contrib_placeholder_wait if wait_next else T.contrib_placeholder }}"></textarea></label>
+        <label class="contrib-body">{{ T.contrib_body_wait if ask_next else T.contrib_body }}<textarea name="body" rows="3" maxlength="1000" placeholder="{{ T.contrib_placeholder_wait if ask_next else T.contrib_placeholder }}"></textarea></label>
         <details class="contrib-more">
           <summary>{{ T.contrib_more }}</summary>
         <div class="contrib-row">

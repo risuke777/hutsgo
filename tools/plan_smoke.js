@@ -553,6 +553,7 @@ const cardsOn = (d, day) => d.querySelectorAll(`.plan-day[data-day="${day}"] .pl
   ok("山ムービーの紹介: 検索に出る・サイトマップにある・道具へつながる", !/noindex/.test(mv) && /\/movie\/<\/loc>/.test(sitemap) && /href="[^"]*\/lab\/flyover\/"/.test(mv) && !fs.existsSync(path.join(DIST, "en/movie")));
   ok("山ムービーの紹介へトップとルートからリンク（日本語だけ）", /href="[^"]*\/movie\/"/.test(read("index.html")) && /href="[^"]*\/movie\/"/.test(read("trails/omote_ginza/index.html")) && !/\/movie\//.test(read("en/index.html")));
   ok("ひとことの欄が先、設備・写真は折りたたみの中", [hutP, hutE].every((x) => x.indexOf('name="body"') > 0 && x.indexOf('name="body"') < x.indexOf("contrib-more") && x.indexOf("contrib-more") < x.indexOf('name="toilet"') && x.indexOf('name="toilet"') < x.indexOf('name="photo"')));
+  ok("2027 年の営業日が無い小屋では、2026 年の営業日が不明でも来季の予約を聞く", /2027年の予約が始まっていたか/.test(read("huts/rifugio_dibona/index.html")) && /is 2027 booking open/.test(read("en/huts/rifugio_dibona/index.html")));
   const flyRoutes = JSON.parse(read("lab/flyover/routes.json"));
   const og = flyRoutes.find((r) => r.id === "omote_ginza");
   ok("試作のルートデータ: 表銀座は登山道沿いの線と、座標のある小屋・登山口", og && og.traced && og.line.length > 100 && og.stops.length >= 6
