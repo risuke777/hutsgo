@@ -69,6 +69,14 @@
   <p class="quiet" data-after-items><a href="{{ LB }}/booking/">{{ T.booking_link }}</a>{{ T.mid }}<a href="{{ LB }}/plan/">{{ T.plan_link }}</a></p>
 </section>
 
+{% if LANG == "ja" %}
+<section class="block" aria-labelledby="mv-h">
+  <h2 id="mv-h">歩いた山を、3Dのショート動画に</h2>
+  <p>写真とGPXを選ぶだけ。無料・登録なし、写真は端末の外に出ません。</p>
+  <p class="cta-row"><a class="btn" href="{{ BASE }}/movie/">山ムービーを見る</a></p>
+</section>
+{% endif %}
+
 {#- 山域: この地方（トップは日本）の山域を横に流して選ぶ。押すと山域の入口ページ /areas/<山域>/ -#}
 <section class="ranges" aria-labelledby="ranges-h">
   <h2 id="ranges-h">{{ T.home_ranges_h }}</h2>

@@ -20,7 +20,8 @@
     if (!API && !window.plausible && !window.gtag && !window.umami) console.debug("[track]", name, props);
   }
   var pageHut = /\/huts\/([a-z0-9_]+)\/$/.exec(location.pathname);
-  track("pageview", { hut: pageHut ? pageHut[1] : "" });
+  // 埋め込みの 3D（トップのカード・/movie/ の見本）はページの表示に数えない
+  if (!/[?&]embed=1/.test(location.search)) track("pageview", { hut: pageHut ? pageHut[1] : "" });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-track]");
     if (!a) return;

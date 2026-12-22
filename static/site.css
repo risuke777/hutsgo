@@ -314,7 +314,16 @@ button.btn{font:inherit;cursor:pointer}
 .contrib summary::before{content:"＋";color:var(--moss);margin-right:.4rem}
 .contrib[open] summary::before{content:"－"}
 .contrib summary small{font-weight:400;font-size:.8rem;margin:0}
-.contrib-form{padding:0 1rem 1rem;display:grid;gap:.8rem}
+.contrib-form{padding:1rem;display:grid;gap:.8rem}
+.contrib .contrib-more summary{padding:.2rem 0;font-size:.9rem}
+.contrib-more[open]{display:grid;gap:.8rem}
+.contrib-more>*+*{margin-top:.8rem}
+.tell{font-size:.8rem;font-weight:400}
+.movie-demo{position:relative;width:min(100%,360px);aspect-ratio:3/4;display:grid;place-items:center;background:var(--ink);border-radius:var(--r);overflow:hidden}
+.movie-demo img,.movie-demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.movie-demo iframe{opacity:0;transition:opacity .4s}
+.movie-demo iframe.is-on{opacity:1}
+.movie-demo .btn{position:relative;z-index:1}
 .contrib-form label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;color:var(--ink-soft)}
 .contrib-form input[type=date],.contrib-form input[type=text],.contrib-form select,.contrib-form textarea{font:inherit;padding:.4rem .6rem;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--paper);color:var(--ink)}
 .contrib-form input[type=file]{font-size:.85rem}

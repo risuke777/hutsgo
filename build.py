@@ -1350,6 +1350,9 @@ for lang, prefix in LOCALES:
                   q=f"{x['name_ja']} {x['name_en']}") for x in m["mountains"].values()]
     (DIST / f"{d}search.json").write_text(json.dumps(_idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     write(f"{d}about/index.html", "about.html", huts=huts_l, page="/about/", **g)
+    if not d:   # 山ムービーの紹介。道具の画面が日本語だけなので、日本語版だけに置く
+        write("movie/index.html", "movie.html", page="/movie/", single_lang=True, alt_page="/", **g)
+        article_urls.append(("/movie/", False, TODAY))
     # 行程ボードは JS 側にも文言が要る。i18n を唯一の出どころにするため、ここで渡す
     plan_strings = {k[len("plan_js_"):]: v for k, v in m["T"].items() if k.startswith("plan_js_")}
     # 行程ボードの行き先（地方）: 小屋のある地方だけ。地図の出どころは国の決まり（日本 = 地理院、日本の外 = OpenTopoMap）

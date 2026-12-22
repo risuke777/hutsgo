@@ -89,7 +89,7 @@
   {% endfor %}
   <div class="hut-sum">
     <dl>
-      {% if wait_next %}<div><dt>{{ T.hut_sum_y.format(y=2027) }}</dt><dd>{{ T.unknown }}</dd></div>{% endif %}
+      {% if wait_next %}<div><dt>{{ T.hut_sum_y.format(y=2027) }}</dt><dd>{{ T.unknown }} <a class="tell" href="#rev-h">{{ T.contrib_tell }}</a></dd></div>{% endif %}
       <div><dt>{{ T.h_season }}</dt><dd>
         {%- if s and s.status == 'open' and (s.open_date or s.close_date) %}{{ s.open_date | fmt_date }}{{ T.range }}{{ s.close_date | fmt_date }}
         {%- elif s and s.status == 'year_round' %}{{ T.season_year_round }}
@@ -123,7 +123,7 @@
         </dd>
       </div>
       {% if wait_next and not sn %}
-      <div><dt>{{ T.l_period_next.format(y=2027) }}</dt><dd>{{ T.unknown }}</dd></div>
+      <div><dt>{{ T.l_period_next.format(y=2027) }}</dt><dd>{{ T.unknown }} <a class="tell" href="#rev-h">{{ T.contrib_tell }}</a></dd></div>
       {% endif %}
       {% if sn %}
       <div><dt>{{ T.l_period_next.format(y=sn.year) }}</dt>
@@ -273,10 +273,13 @@
     <p class="empty">{{ T.reviews_empty }}</p>
     {% endif %}
 
-    <details class="contrib" id="contrib" hidden>
-      <summary>{{ T.contrib_summary }}<small>{{ T.contrib_sub }}</small></summary>
+    {#- ひとこと（コメント）を先に。日付・設備・写真は「詳しく書く」の中。受け口は post.php（承認制・ログインなし）-#}
+    <div class="contrib" id="contrib" hidden>
       <form class="contrib-form" data-contrib data-hut="{{ h.id }}">
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+        <label class="contrib-body">{{ T.contrib_body_wait if wait_next else T.contrib_body }}<textarea name="body" rows="3" maxlength="1000" placeholder="{{ T.contrib_placeholder_wait if wait_next else T.contrib_placeholder }}"></textarea></label>
+        <details class="contrib-more">
+          <summary>{{ T.contrib_more }}</summary>
         <div class="contrib-row">
           <label>{{ T.contrib_date }}<input type="date" name="stayed_on" max="{{ TODAY }}"></label>
           <label>{{ T.contrib_plan }}<select name="plan"><option value="">{{ T.contrib_choose }}</option><option value="two_meals">{{ T.plan_two_meals }}</option><option value="one_meal">{{ T.plan_one_meal }}</option><option value="no_meal">{{ T.plan_no_meal }}</option><option value="tent">{{ T.plan_tent }}</option><option value="private_room">{{ T.plan_private_room }}</option></select></label>
@@ -288,16 +291,16 @@
           <label>{{ T.f_shower }}<select name="shower"><option value="">—</option><option value="yes">{{ T.f_yes }}</option><option value="no">{{ T.f_no }}</option></select></label>
           <label>{{ T.f_payment }}<select name="payment"><option value="">—</option><option value="cash_only">{{ T.f_cash_only }}</option><option value="card">{{ T.f_card }}</option><option value="qr">{{ T.f_qr }}</option></select></label>
         </fieldset>
-        <label class="contrib-body">{{ T.contrib_body }}<textarea name="body" rows="4" maxlength="1000" placeholder="{{ T.contrib_placeholder }}"></textarea></label>
         <div class="contrib-row">
           <label>{{ T.contrib_photo }}<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
           <label>{{ T.contrib_contact }}<input type="text" name="contact" maxlength="200" placeholder="{{ T.contrib_contact_ph }}"></label>
         </div>
-        <p class="quiet">{{ T.contrib_note }}</p>
+        </details>
+        <p class="quiet">{{ T.contrib_sub }}{{ T.contrib_note }}</p>
         <button type="submit" class="btn btn-primary">{{ T.contrib_send }}</button>
         <output class="contrib-out" aria-live="polite"></output>
       </form>
-    </details>
+    </div>
   </section>
 
   {#- よくある質問（答えは上の表と同じ値。分からない問いは出さない） -#}

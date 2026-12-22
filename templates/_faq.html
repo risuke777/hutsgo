@@ -1,14 +1,14 @@
 {#- よくある質問。ページに出す文と FAQPage（構造化データ）は同じもの。
     答えはページに出ている事実だけで組み、分からない項目は問いごと出さない（A1: 推測で埋めない）。
     items: [{"q": 問い, "a": 答え}] -#}
-{% macro faq(items) %}
+{% macro faq(items, note=true) %}
 {% if items %}
 <section class="block faq" aria-labelledby="faq-h">
   <h2 id="faq-h">{{ T.faq_h }}</h2>
   <dl class="faq-list">
   {% for it in items %}<div><dt>{{ it.q }}</dt><dd>{{ it.a }}</dd></div>
   {% endfor %}</dl>
-  <p class="quiet">{{ T.faq_note }}</p>
+  {% if note %}<p class="quiet">{{ T.faq_note }}</p>{% endif %}
 </section>
 {% set ns = namespace(l=[]) %}
 {% for it in items %}{% set ns.l = ns.l + [{"@type": "Question", "name": it.q, "acceptedAnswer": {"@type": "Answer", "text": it.a}}] %}{% endfor %}

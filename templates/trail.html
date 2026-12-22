@@ -322,6 +322,8 @@
   {% if gr and gr.chip %}{% set _ = qa.append({"q": T.faq_t_grade_q.format(name=t.name), "a": T.faq_t_grade_a.format(g=gr.chip)}) %}{% endif %}
   {{ faq(qa) }}
 
+  {% if LANG == "ja" %}<p class="quiet">歩いたあとは: <a href="{{ BASE }}/movie/">写真とGPXで、この山の3Dムービーを作る</a></p>{% endif %}
+
   <aside class="note">
     <h2>{{ T.trail_note_h }}</h2>
     <p>{{ T.trail_note }}</p>

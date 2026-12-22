@@ -2378,6 +2378,7 @@
       $("fly-result").hidden = false;
       status("");
       track("flyover_export");
+      track("pageview", "/movie/made/");   // サーバーの track.php が 09-14 版の間は flyover_export を受け取らないので、ページの表示としても数える
     } catch (e) {
       status(String(e && e.message) === "cancel" ? "やめました。" : "うまく作れませんでした: " + (e && e.message || e));
     }
@@ -2698,11 +2699,19 @@
     try { await navigator.share({ files: [new File([lastExport.blob], lastExport.name, { type: lastExport.type })], title: "山ムービー" }); }
     catch (e) { if (e && e.name !== "AbortError") status("共有できませんでした。「保存する」から保存してください。"); }
   }
+  // 道の提供の受け口（contribute.php）がサーバーにあるか。GET には 405 を返す。無ければ 404
+  var contribUp = null;
+  function canContrib() {
+    var api = (document.querySelector('meta[name="hutsgo-api"]') || {}).content;
+    if (!api || EMBED) return Promise.resolve(false);
+    if (!contribUp) contribUp = fetch(api + "/contribute.php").then(function (r) { return r.status === 405; }, function () { return false; });
+    return contribUp;
+  }
   function setButtons(on) { ["fly-record", "fly-preview", "fly-play"].forEach(function (id) { var b = $(id); if (b) b.disabled = !on; }); }
-  function track(ev) {
+  function track(ev, page) {
     var api = (document.querySelector('meta[name="hutsgo-api"]') || {}).content;
     if (api && navigator.sendBeacon) {
-      navigator.sendBeacon(api + "/track.php", new Blob([JSON.stringify({ ev: ev, lang: "ja", hut: "", trail: route.source === "gpx" ? "" : route.id, page: location.pathname, ref: "" })], { type: "text/plain" }));
+      navigator.sendBeacon(api + "/track.php", new Blob([JSON.stringify({ ev: ev, lang: "ja", hut: "", trail: route.source === "gpx" ? "" : route.id, page: page || location.pathname, ref: "" })], { type: "text/plain" }));
     }
   }
 
@@ -2745,7 +2754,7 @@
     refreshShow();
     $("fly-empty").hidden = media.length > 0;
     $("fly-pace-row").hidden = !route.times;
-    if ($("fly-contrib-open")) $("fly-contrib-open").hidden = route.source !== "gpx";   // 提供できるのは GPX の道だけ
+    if ($("fly-contrib-open")) $("fly-contrib-open").hidden = route.source !== "gpx" || !(await canContrib());   // 提供できるのは GPX の道だけ。受け口が無い間は出さない
     showGo();
     $("fly-title").placeholder = titleInfo().title;   // 空欄なら自動（いちばん高い山の名前）
     media.forEach(function (m) { m.inset = null; m.insetSharp = false; });

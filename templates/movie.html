@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_faq.html" import faq with context %}
+{% block title %}登山の写真とGPXで3Dムービーを作る（無料・登録なし）| HutsGo{% endblock %}
+{% block desc %}歩いた山を、3Dの地図と自分の写真・動画でつなぐ縦長のショート動画に。YAMAP・ヤマレコ・Garmin・StravaのGPXに対応。登録なし、写真は端末の外に出ません。{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"山ムービー","url":"{{ SITE_URL }}/movie/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+{% endblock %}
+{% block body %}
+<article class="movie">
+  <header class="page-head">
+    <p class="eyebrow">山ムービー（β）</p>
+    <h1>歩いた山を、3Dのショート動画に</h1>
+    <p class="lede">山で撮った写真・動画とGPXを選ぶと、3Dの地図の上をたどる縦長の動画になります。無料・登録なし。写真は端末の外に出ません。</p>
+    <p class="cta-row"><a class="btn btn-primary btn-lg" href="{{ BASE }}/lab/flyover/">自分の山で作る</a></p>
+  </header>
+
+  <section class="block" aria-labelledby="mv-demo">
+    <h2 id="mv-demo">3Dの動きを見る</h2>
+    <div class="movie-demo" id="movie-demo" data-src="{{ BASE }}/lab/flyover/?embed=1&amp;route=omote_ginza">
+      <img src="{{ BASE }}/static/img/routes/omote_ginza.jpg" width="720" height="720" alt="表銀座のルートを3Dの地図に描いた絵">
+      <button type="button" class="btn btn-lg">表銀座を3Dで再生</button>
+    </div>
+    <p class="quiet">再生すると地図のデータを読み込みます。自分で作る動画には、ここに写真と動画が入ります。</p>
+  </section>
+
+  <section class="block" aria-labelledby="mv-how">
+    <h2 id="mv-how">作り方</h2>
+    <ol>
+      <li><b>写真・動画を選ぶ。</b>その日の分をまとめて選べます。</li>
+      <li><b>歩いた道を選ぶ。</b>YAMAP・ヤマレコ・Garmin・Strava・ジオグラフィカなどのGPXか、HutsGoに載っているルートから。</li>
+      <li><b>長さを選んで書き出す。</b>10・20・30・60秒。Instagram・TikTokなどに自分で投稿できます。</li>
+    </ol>
+  </section>
+
+  {{ faq([
+    {"q": "写真や動画はHutsGoに送られますか？", "a": "送られません。動画は端末のブラウザの中で作ります。"},
+    {"q": "GPXが無くても作れますか？", "a": "HutsGoに載っているルートなら、一覧から選んで作れます。それ以外の道はGPXが必要です。"},
+    {"q": "海外の山でも作れますか？", "a": "作れます。日本は国土地理院、海外は衛星写真と標高データの地図になります。"},
+    {"q": "音楽は付きますか？", "a": "付きません。投稿先のアプリで好きな曲を付けてください。"},
+  ], note=false) }}
+</article>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var box = document.getElementById("movie-demo"), b = box.querySelector("button");
+  b.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = box.dataset.src; f.title = "表銀座の 3D の動画"; f.allow = "autoplay";
+    b.disabled = true; b.textContent = "読み込み中…";
+    window.addEventListener("message", function (e) {
+      if (e.origin === location.origin && e.source === f.contentWindow && e.data && e.data.type === "ready") { b.remove(); f.classList.add("is-on"); }
+    });
+    box.appendChild(f);
+  });
+})();
+</script>
+{% endblock %}

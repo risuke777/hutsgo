@@ -548,7 +548,11 @@ const cardsOn = (d, day) => d.querySelectorAll(`.plan-day[data-day="${day}"] .pl
   ok("試作ページは noindex", /<meta name="robots" content="noindex, nofollow">/.test(lab));
   ok("試作ページはサイトマップに入らない", !/\/lab\//.test(sitemap));
   // 2026-10-10 からトップのカードは山ムービーの埋め込み（iframe）を重ねて流す（C2 の変更記録）。人が押すリンクは置かない
-  ok("試作ページへのリンクがサイト本体に無い", !/href="[^"]*\/lab\/flyover/.test(read("index.html") + read("en/index.html") + read("trails/omote_ginza/index.html")));
+  ok("道具へ直接のリンクは紹介ページ /movie/ だけに置く", !/href="[^"]*\/lab\/flyover/.test(read("index.html") + read("en/index.html") + read("trails/omote_ginza/index.html")));
+  const mv = read("movie/index.html"), hutP = read("huts/jonen_goya/index.html"), hutE = read("en/huts/jonen_goya/index.html");
+  ok("山ムービーの紹介: 検索に出る・サイトマップにある・道具へつながる", !/noindex/.test(mv) && /\/movie\/<\/loc>/.test(sitemap) && /href="[^"]*\/lab\/flyover\/"/.test(mv) && !fs.existsSync(path.join(DIST, "en/movie")));
+  ok("山ムービーの紹介へトップとルートからリンク（日本語だけ）", /href="[^"]*\/movie\/"/.test(read("index.html")) && /href="[^"]*\/movie\/"/.test(read("trails/omote_ginza/index.html")) && !/\/movie\//.test(read("en/index.html")));
+  ok("ひとことの欄が先、設備・写真は折りたたみの中", [hutP, hutE].every((x) => x.indexOf('name="body"') > 0 && x.indexOf('name="body"') < x.indexOf("contrib-more") && x.indexOf("contrib-more") < x.indexOf('name="toilet"') && x.indexOf('name="toilet"') < x.indexOf('name="photo"')));
   const flyRoutes = JSON.parse(read("lab/flyover/routes.json"));
   const og = flyRoutes.find((r) => r.id === "omote_ginza");
   ok("試作のルートデータ: 表銀座は登山道沿いの線と、座標のある小屋・登山口", og && og.traced && og.line.length > 100 && og.stops.length >= 6
