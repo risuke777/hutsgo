@@ -60,7 +60,7 @@ $byLang = ['ja' => ['pv' => 0, 'view' => [], 'out' => [], 'visitors' => []],
 $byDay = [];
 
 foreach ($ev as $r) {
-  $lang = in_array($r['lang'] ?? 'ja', ['ja', 'en'], true) ? $r['lang'] : 'ja';
+  $lang = ($r['lang'] ?? 'ja') === 'en' ? 'en' : 'ja';   // 英語版を出す前（2026-09 の初期）の記録には lang が無い＝日本語
   $hut = (string)($r['hut'] ?? '');
   $day = substr((string)$r['ts'], 0, 10);
   $counts[$r['ev']] = ($counts[$r['ev']] ?? 0) + 1;
