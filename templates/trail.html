@@ -173,9 +173,9 @@
   <div class="trail-3dmap" id="trail-3d" hidden data-region="{{ 'world' if t.osm else 'jp' }}" data-points="{{ t.map_points }}" data-hint="{{ T.trail_3d_hint }}"></div>
   {% if t.track %}
   <div class="t3d-scrub" id="trail-scrub" hidden data-route="{{ t.track }}" data-scaled="{{ 1 if t.est.scaled else 0 }}">
-    <button type="button" class="t3d-play" aria-label="{{ T.scrub_play }}" data-play="{{ T.scrub_play }}" data-pause="{{ T.scrub_pause }}"><span aria-hidden="true">▶</span></button>
+    <button type="button" class="t3d-play" disabled aria-label="{{ T.scrub_play }}" data-play="{{ T.scrub_play }}" data-pause="{{ T.scrub_pause }}"><span aria-hidden="true">▶</span></button>
     <div class="t3d-bar">
-      <input type="range" min="0" max="1000" value="0" step="1" aria-label="{{ T.scrub_aria }}">
+      <input type="range" min="0" max="1000" value="0" step="1" disabled aria-label="{{ T.scrub_aria }}">
       <div class="t3d-ticks" aria-hidden="true"></div>
     </div>
     <p class="t3d-read" aria-live="polite"></p>

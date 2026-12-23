@@ -430,6 +430,7 @@ button.btn{font:inherit;cursor:pointer}
 .t3d-scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .7rem;align-items:center;margin:.5rem 0 0;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .t3d-scrub[hidden]{display:none}
 .t3d-play{width:44px;height:44px;border-radius:999px;border:0;background:var(--moss);color:#fff;font-size:1rem;cursor:pointer}
+.t3d-play:disabled{opacity:.45;cursor:default}
 .t3d-play:focus-visible{outline:3px solid var(--moss-deep);outline-offset:2px}
 .t3d-bar{position:relative;padding-bottom:12px}
 .t3d-bar input{width:100%;margin:0;accent-color:#E4572E;height:28px}

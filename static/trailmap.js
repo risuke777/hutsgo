@@ -157,24 +157,26 @@
         (q.e != null ? sep + L.elev + " " + Math.round(q.e).toLocaleString() + " m" : "") + "<br>" +
         (nx ? L.next.replace("{n}", escH(nx.n)).replace("{t}", fmtMin(nx.m - t)) : L.arrive.replace("{n}", escH(S[S.length - 1].n)));
     }
-    var playing = false, last = 0, raf = 0;
+    // 今の位置（分）は別に持つ。スライダーは 1 分刻みなので、そこから読み直して足すと 1 コマの進みが丸めで消えて動かない
+    var playing = false, last = 0, raf = 0, pos = 0;
     function stop() { playing = false; cancelAnimationFrame(raf); btn.firstChild.textContent = "▶"; btn.setAttribute("aria-label", btn.dataset.play); }
     function frame(ts) {
       if (!playing) return;
       var dt = last ? ts - last : 0; last = ts;
-      var v = Math.min(END, +range.value + END * dt / 20000);   // 全行程を約 20 秒で
-      range.value = String(v); set(v);
-      if (v >= END) { stop(); return; }
+      pos = Math.min(END, pos + END * dt / 20000);   // 全行程を約 20 秒で
+      range.value = String(pos); set(pos);
+      if (pos >= END) { stop(); return; }
       raf = requestAnimationFrame(frame);
     }
     btn.addEventListener("click", function () {
       if (playing) { stop(); return; }
-      if (+range.value >= END) range.value = "0";
+      if (pos >= END) pos = 0;
       playing = true; last = 0; btn.firstChild.textContent = "❚❚"; btn.setAttribute("aria-label", btn.dataset.pause);
       raf = requestAnimationFrame(frame);
     });
-    range.addEventListener("input", function () { if (playing) stop(); set(+range.value); });
+    range.addEventListener("input", function () { if (playing) stop(); pos = +range.value >= +range.max ? END : +range.value; set(pos); });
     set(0);
+    btn.disabled = range.disabled = false;   // 地図を読み終えるまでは押せない（押しても何も起きないため）
   }
   function show3d(el) {
     if (!el || map3d) { if (map3d && map3d.resize) map3d.resize(); return; }   // 読み込み中（"loading"）にもう一度押されても何もしない

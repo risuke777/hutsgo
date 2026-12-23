@@ -554,6 +554,9 @@ const cardsOn = (d, day) => d.querySelectorAll(`.plan-day[data-day="${day}"] .pl
   ok("山ムービーの紹介へトップとルートからリンク（日本語だけ）", /href="[^"]*\/movie\/"/.test(read("index.html")) && /href="[^"]*\/movie\/"/.test(read("trails/omote_ginza/index.html")) && !/\/movie\//.test(read("en/index.html")));
   ok("ひとことの欄が先、設備・写真は折りたたみの中", [hutP, hutE].every((x) => x.indexOf('name="body"') > 0 && x.indexOf('name="body"') < x.indexOf("contrib-more") && x.indexOf("contrib-more") < x.indexOf('name="toilet"') && x.indexOf('name="toilet"') < x.indexOf('name="photo"')));
   ok("2027 年の営業日が無い小屋では、2026 年の営業日が不明でも来季の予約を聞く", /2027年の予約が始まっていたか/.test(read("huts/rifugio_dibona/index.html")) && /is 2027 booking open/.test(read("en/huts/rifugio_dibona/index.html")));
+  // 2026-12-23: 1 分刻みのスライダーから位置を読み直して足し、1 コマの進みが丸めで消えて 54 本中 35 本が動かなかった
+  const frameSrc = (/function frame\(ts\) \{[\s\S]*?\n    \}/.exec(trailMapJs) || [""])[0];
+  ok("ルートの再生: 位置をスライダーから読み直さない・地図を読み終えるまで押せない", /pos \+ END \* dt/.test(frameSrc) && !/\+range\.value/.test(frameSrc) && /class="t3d-play" disabled/.test(trailHtml) && /btn\.disabled = range\.disabled = false/.test(trailMapJs));
   const flyRoutes = JSON.parse(read("lab/flyover/routes.json"));
   const og = flyRoutes.find((r) => r.id === "omote_ginza");
   ok("試作のルートデータ: 表銀座は登山道沿いの線と、座標のある小屋・登山口", og && og.traced && og.line.length > 100 && og.stops.length >= 6
