@@ -460,6 +460,14 @@
     46.504267,
     11.70059
    ]
+  },
+  "next": {
+   "open": "2027-05-28",
+   "close": "2027-10-17",
+   "src": "https://www.plattkofel.com/it/rifugio-sasso-piatto/benvenuti.html",
+   "note": "公式の日付の案内。同じページの本文には「5 月 29 日〜10 月 18 日」（年の記載なし）もある",
+   "note_en": "Dates from the official banner; the text on the same page also says 29 May – 18 October (no year).",
+   "checked": "2026-12-23"
   }
  },
  {
@@ -636,18 +644,17 @@
     "early"
    ],
    "note": "公式「おおよその日付。開く日は確認を」",
-   "note_en": "Official: approximate dates, check the exact opening."
+   "note_en": "Official: approximate dates, check the exact opening.",
+   "checked": "2026-12-23"
   },
   "book": [
    {
-    "kind": "web",
-    "url": "https://rifugioaverau.bukly.com/",
-    "avail": 1,
-    "system": "bukly"
-   },
-   {
     "kind": "email",
-    "url": "mailto:rifugioaverau@gmail.com"
+    "url": "mailto:rifugioaverau@gmail.com",
+    "note": "公式サイトの予約ボタンの先（bukly）は 12 月 23 日には開けなかった。再開は公式サイトで確認",
+    "note_en": "The booking page linked from the official site (bukly) did not open on 23 December; check the official site.",
+    "checked": "2026-12-23",
+    "src": "https://www.rifugioaverau.it/"
    }
   ],
   "fac": {
@@ -1712,7 +1719,13 @@
    46.4865198,
    12.1057361
   ],
-  "pos_src": "osm"
+  "pos_src": "osm",
+  "next": {
+   "src": "https://www.crodadalago.it/Booking/IT/disponibilita.php",
+   "note": "2027 年 6 月に開ける（公式）。12 月 23 日の予約カレンダーでは、7・8 月の 62 日のうち 29 日が予約できない",
+   "note_en": "Reopens in June 2027 (official). On 23 December the booking calendar already showed 29 of the 62 days in July–August as not bookable.",
+   "checked": "2026-12-23"
+  }
  },
  {
   "id": "rifugio_dal_piaz",
@@ -2025,7 +2038,8 @@
   "season": {
    "status": "undecided",
    "note": "冬は 12 月 26 日に開ける（年の記載なし。公式のお知らせ）",
-   "note_en": "Reopens on 26 December for winter (no year given; official notice)"
+   "note_en": "Reopens on 26 December for winter (no year given; official notice)",
+   "checked": "2026-12-23"
   },
   "phone": "+39 0474 453001",
   "book": [
@@ -2148,7 +2162,8 @@
    "note": "10 月 18 日まで（泊まりは無し。公式）。ハーフボードは 10 人以上のグループだけ。ほかは朝食つき＋夕食はメニューから",
    "note_en": "Open until 18 October (no overnight stays; official). Half board only for groups of 10+; otherwise B&B and dinner à la carte.",
    "opens": "2027 年夏の予約は 2027 年 2 月から公式サイトで（公式）",
-   "opens_en": "Bookings for summer 2027 from February 2027 on the official site (official)."
+   "opens_en": "Bookings for summer 2027 from February 2027 on the official site (official).",
+   "checked": "2026-12-23"
   },
   "phone": "+39 0471 796307",
   "book": [
@@ -2806,8 +2821,10 @@
   "checked": "2026-10-21",
   "season": {
    "status": "undecided",
-   "note": "冬は 12 月に開ける（公式「Ci vediamo a dicembre」）",
-   "note_en": "Reopens in December (official)."
+   "note": "冬の泊まりは 12 月 23 日の夜から 3 月下旬まで予約できる日がある（公式の予約カレンダー）",
+   "note_en": "Winter nights bookable from 23 December to late March, subject to availability (official calendar).",
+   "src": "https://rifugiolagazuoi.com/IT/disponibilita.php",
+   "checked": "2026-12-23"
   },
   "phone": "+39 340 719 5306",
   "book": [
@@ -2856,6 +2873,12 @@
     46.523379,
     12.007971
    ]
+  },
+  "next": {
+   "src": "https://rifugiolagazuoi.com/IT/disponibilita.php",
+   "note": "夏の泊まりは、12 月 23 日の予約カレンダーではまだ予約できない（6〜9 月）",
+   "note_en": "Summer nights (June–September) were not bookable yet in the official calendar on 23 December.",
+   "checked": "2026-12-23"
   }
  },
  {
@@ -2952,6 +2975,14 @@
     46.61083,
     12.006823
    ]
+  },
+  "next": {
+   "open": "2027-06-05",
+   "close": "2027-10-10",
+   "src": "https://lavarella.it/en/prices/summer",
+   "note": "夏の営業（公式）",
+   "note_en": "Summer season (official).",
+   "checked": "2026-12-23"
   }
  },
  {
@@ -3558,8 +3589,10 @@
   "checked": "2026-10-21",
   "next": {
    "open": "2027-06-10",
-   "note": "2027 年は 6 月 10 日から（公式）",
-   "note_en": "2027 season from 10 June (official)."
+   "note": "2027 年は 6 月 10 日から。料金表は 10 月 16 日の分まである（公式）。閉める日は未確認",
+   "note_en": "2027 season from 10 June; the price list runs to 16 October (official). Closing date not confirmed.",
+   "src": "https://www.santnerpass.com/vitto-e-alloggio/",
+   "checked": "2026-12-23"
   },
   "phone": "+39 337 143 5665",
   "book": [
@@ -3640,7 +3673,8 @@
     "late"
    ],
    "note": "公式「6 月 10 日から 9 月 28 日まで」（年の記載なし）",
-   "note_en": "Official: 10 June to 28 September (no year given)."
+   "note_en": "Official: 10 June to 28 September (no year given).",
+   "checked": "2026-12-23"
   },
   "book": [
    {
@@ -4019,7 +4053,11 @@
   "checked": "2026-10-21",
   "season": {
    "open": "2026-06-17",
-   "close": "2026-10-03"
+   "close": "2026-10-03",
+   "opens": "2027 年分は 2026 年 12 月から公式サイトで受付（12 月 23 日に予約できる状態を確認）",
+   "opens_en": "Bookings for 2027 open since December 2026 on the official site (bookable when checked on 23 December).",
+   "src": "https://booking.rifugiorealberto.com/index_en.php",
+   "checked": "2026-12-23"
   },
   "phone": "+39 334 724 6698",
   "book": [
@@ -4045,6 +4083,14 @@
    "by": "Syrio",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Rifugio_Re_Alberto_02.jpg"
+  },
+  "next": {
+   "open": "2027-06-17",
+   "close": "2027-10-03",
+   "src": "https://www.rifugiorealberto.com/it/camere-prezzi.asp",
+   "note": "予約はオンラインだけ。前金は 1 人 1 泊 €70（公式）",
+   "note_en": "Online booking only; €70 deposit per person per night (official).",
+   "checked": "2026-12-23"
   }
  },
  {
@@ -4496,15 +4542,12 @@
   "phone": "+39 0471 847330",
   "book": [
    {
-    "kind": "web",
-    "url": "https://scotoni.bukly.com/it",
-    "avail": 1,
-    "system": "bukly",
-    "src": "https://www.scotoni.it/it/"
-   },
-   {
     "kind": "email",
-    "url": "mailto:info@scotoni.it"
+    "url": "mailto:info@scotoni.it",
+    "note": "公式サイトの予約ボタンの先（bukly）は 12 月 23 日には開けなかった。再開は公式サイトで確認",
+    "note_en": "The booking page linked from the official site (bukly) did not open on 23 December; check the official site.",
+    "checked": "2026-12-23",
+    "src": "https://www.scotoni.it/"
    }
   ],
   "fac": {
@@ -5157,6 +5200,19 @@
    "by": "Ansgar Koreng",
    "license": "CC BY-SA 3.0 de",
    "page": "https://commons.wikimedia.org/wiki/File:140625_Rifugio_Vajolet.jpg"
+  },
+  "next": {
+   "src": "https://booking.rifugiovajolet.com/index_en.php",
+   "note": "営業日の発表は見つからない。予約カレンダーは 6 月 4 日の夜から予約できる（12 月 23 日に確認）。2027 年の料金はこれから更新（公式）",
+   "note_en": "No season dates announced. The booking calendar takes nights from 4 June (checked 23 December). 2027 prices to be updated soon (official).",
+   "checked": "2026-12-23"
+  },
+  "season": {
+   "status": "undecided",
+   "opens": "2027 年夏分を公式サイトで受付中（12 月 23 日に確認）",
+   "opens_en": "Summer 2027 is already bookable on the official site (checked 23 December).",
+   "src": "https://booking.rifugiovajolet.com/index_en.php",
+   "checked": "2026-12-23"
   }
  },
  {
@@ -5233,7 +5289,8 @@
    ],
    "winter": 1,
    "note": "夏は 5 月中旬〜11 月初め、冬は 12 月中旬〜4 月初め。夏は泊まれる（9 月中旬からは前もって問い合わせ）。冬の泊まりは問い合わせ（公式）",
-   "note_en": "Summer mid-May to early November; winter mid-December to early April. Overnight stays always possible in summer (ask in advance from mid-September); winter on request (official)."
+   "note_en": "Summer mid-May to early November; winter mid-December to early April. Overnight stays always possible in summer (ask in advance from mid-September); winter on request (official).",
+   "checked": "2026-12-23"
   },
   "phone": "+39 0474 972505",
   "book": [
@@ -5882,7 +5939,8 @@
    ],
    "winter": 1,
    "note": "公式「5 月中旬〜10 月 20 日ごろ」。10 月 20 日ごろ〜クリスマス、イースター〜5 月中旬は休み",
-   "note_en": "Official: mid-May to about 20 October. Closed from about 20 October to Christmas and from Easter to mid-May."
+   "note_en": "Official: mid-May to about 20 October. Closed from about 20 October to Christmas and from Easter to mid-May.",
+   "checked": "2026-12-23"
   },
   "phone": "+39 0474 710606",
   "book": [
@@ -5976,6 +6034,14 @@
     46.496979,
     11.633805
    ]
+  },
+  "next": {
+   "open": "2027-05-26",
+   "close": "2027-10-17",
+   "src": "https://www.tierseralpl.com/it/Default.asp",
+   "note": "ハーフボードは 6〜12 人部屋 €99〜、2〜4 人部屋 €112〜、シャワーつき €130〜（12 月 23 日の公式の料金）",
+   "note_en": "Half board from €99 (6–12 bed rooms), €112 (2–4 beds), €130 with shower (official prices on 23 December).",
+   "checked": "2026-12-23"
   }
  }
 ]

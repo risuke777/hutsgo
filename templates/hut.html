@@ -20,7 +20,7 @@
 {% set ways_t = ns.w | join(wsep) %}
 {% for r in h.rates %}{% set ns.r = ns.r + [r.label ~ ('' if LANG == 'ja' else ' ') ~ (r.price_jpy | money(r.currency)) ~ ('+' if r.is_from_price else '')] %}{% endfor %}
 {% for th in h.access if th.walk_up %}{% set ns.a = ns.a + [T.faq_h_access_i.format(th=th.name, t=th.walk_up | fmt_time)] %}{% endfor %}
-{% set chk = [h.last_verified_at, s.last_verified_at if s else None] | select | list %}
+{% set chk = [h.last_verified_at, s.last_verified_at if s else None, h.season_next.last_verified_at if h.season_next else None] | select | list %}
 {% set area_t = h.range.name if h.range else (h.area.name if h.area else '') %}
 {#- 2026 年の営業が終わり、2027 年の営業期間がまだ無い小屋: 題・説明・要点を「2027 年は未確認・2026 年の実績」に。
     1〜3 月は「〇〇小屋 2027」で探される。2027 年の値は推測で書かない（A1）。判定はビルドした日（TODAY） -#}
@@ -28,6 +28,11 @@
 {% set wait_next = s and s.status == 'open' and s.close_date and s.close_date < TODAY and not (sn and (sn.open_date or sn.close_date)) %}
 {#- 投稿で 2027 年の予約を聞くか: 翌年の営業日がまだ入っていない小屋すべて（今年の営業日が分からない小屋も含む） -#}
 {% set ask_next = not (sn and (sn.open_date or sn.close_date)) %}
+{#- 2027 年の営業日が公式で分かっている小屋: 題・説明・要点・よくある質問に 2027 年を先に出す（2026-12-23） -#}
+{% set has_next = sn and (sn.open_date or sn.close_date) %}
+{% set next_t %}{% if has_next %}{% if sn.open_date and sn.close_date %}{{ sn.open_date | fmt_date }}{{ T.range }}{{ sn.close_date | fmt_date }}{% elif sn.open_date %}{{ T.next_from.format(d=sn.open_date | fmt_date) }}{% else %}{{ T.next_to.format(d=sn.close_date | fmt_date) }}{% endif %}{% endif %}{% endset %}
+{#- 予約の受付の文が 2027 年分の話なら「2026 年の予約受付」とは書かない -#}
+{% set opens_next = s and s.opens and '2027' in s.opens %}
 {% set where_t = T.hut_where.format(area=area_t, elev=h.elevation_m | metres) if h.elevation_m and area_t else '' %}
 {#- 英語版の日本の外の小屋: 「rifugio 〇〇 official website」で探される（Search Console 2026-12）。題は予約の手段を先に、
     説明は公式サイトのドメインを先に。並べるのはこのページに載っている手段だけ -#}
@@ -39,15 +44,17 @@
 {% if s and s.reservation_phone %}{% set _ = bw.append(T.hut_way_phone) %}{% endif %}
 {% set site_host = (h.official_url or '') | replace('https://', '') | replace('http://', '') | replace('www.', '') %}
 {% block title %}
-  {%- if book_first and bw %}{{ T.hut_title_book.format(name=h.name, w=bw | join(', '), y=(T.hut_title_y_wait if wait_next else (T.hut_title_y.format(y=2026) if period_t else ''))) }}
-  {%- else %}{{ (T.hut_title_wait if wait_next else T.hut_title).format(name=h.name, where=where_t) }}{% endif %}{% endblock %}
+  {%- if book_first and bw %}{{ T.hut_title_book.format(name=h.name, w=bw | join(', '), y=(T.hut_title_y.format(y=2027) if has_next else T.hut_title_y_wait if wait_next else (T.hut_title_y.format(y=2026) if period_t else ''))) }}
+  {%- else %}{{ (T.hut_title_next if has_next else T.hut_title_wait if wait_next else T.hut_title).format(name=h.name, where=where_t) }}{% endif %}{% endblock %}
 {% block desc %}{% if book_first and site_host %}{{ T.hut_desc_site.format(u=site_host.rstrip('/')) }}{% endif %}
   {{- T.hut_desc_head.format(name=h.name, area=area_t, elev=h.elevation_m | metres) if h.elevation_m and area_t else h.name }}
-  {%- if wait_next %}{{ T.hut_desc_wait.format(p=period_t) }}{% if s.opens %}{{ T.hut_desc_opens.format(o=s.opens.rstrip('。.')) }}{% endif %}
+  {%- if has_next %}{{ T.hut_desc_next.format(p=next_t) }}{% if opens_next %}{{ T.hut_desc_opens_next.format(o=s.opens.rstrip('。.')) }}{% endif %}
+  {%- elif wait_next %}{{ T.hut_desc_wait_dates if opens_next else T.hut_desc_wait }}{% if period_t %}{{ T.hut_desc_was.format(p=period_t) }}{% endif %}{% if s.opens %}{{ (T.hut_desc_opens_next if opens_next else T.hut_desc_opens).format(o=s.opens.rstrip('。.')) }}{% endif %}
   {%- else %}{{ T.hut_desc_season.format(p=period_t) if period_t else T.hut_desc_noseason }}{% endif %}
-  {%- if h.price_two %}{{ T.hut_desc_price.format(l=h.price_two.label, p=(h.price_two.price_jpy | money(h.price_two.currency)) ~ ('+' if h.price_two.is_from_price else '')) }}{% endif %}
+  {%- if h.price_two %}{{ (T.hut_desc_price_2026 if has_next else T.hut_desc_price).format(l=h.price_two.label, p=(h.price_two.price_jpy | money(h.price_two.currency)) ~ ('+' if h.price_two.is_from_price else '')) }}{% endif %}
   {%- if ways_t %}{{ T.hut_desc_book.format(w=ways_t) }}{% endif %}
-  {%- if s and s.confidence == 'verified' and s.last_verified_at %}{{ T.hut_desc_checked.format(d=s.last_verified_at) }}{% endif %}{% endblock %}
+  {%- if has_next %}{% if sn.confidence == 'verified' and sn.last_verified_at %}{{ T.hut_desc_checked.format(d=sn.last_verified_at) }}{% endif %}
+  {%- elif s and s.confidence == 'verified' and s.last_verified_at %}{{ T.hut_desc_checked.format(d=s.last_verified_at) }}{% endif %}{% endblock %}
 {% block og_image %}{% if h.og_img %}{{ SITE_URL }}{{ BASE }}/static/img/{{ h.og_img }}{% endif %}{% endblock %}
 {% block head %}
 {% set ld = {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": h.name, "url": SITE_URL ~ PREFIX ~ "/huts/" ~ h.id ~ "/",
@@ -91,14 +98,15 @@
   {% endfor %}
   <div class="hut-sum">
     <dl>
+      {% if has_next %}<div><dt>{{ T.hut_sum_y.format(y=2027) }}</dt><dd>{{ next_t }}</dd></div>{% endif %}
       {% if wait_next %}<div><dt>{{ T.hut_sum_y.format(y=2027) }}</dt><dd>{{ T.unknown }} <a class="tell" href="#rev-h">{{ T.contrib_tell }}</a></dd></div>{% endif %}
-      <div><dt>{{ T.h_season }}</dt><dd>
+      <div><dt>{{ T.hut_sum_y.format(y=2026) if has_next else T.h_season }}</dt><dd>
         {%- if s and s.status == 'open' and (s.open_date or s.close_date) %}{{ s.open_date | fmt_date }}{{ T.range }}{{ s.close_date | fmt_date }}
         {%- elif s and s.status == 'year_round' %}{{ T.season_year_round }}
         {%- elif s and s.status == 'closed_this_year' %}{{ T.season_closed }}
         {%- else %}{{ T.unknown }}{% endif %}</dd></div>
       <div><dt>{{ h.price_two.label if h.price_two else (T.plan_two_meals_world if world else T.plan_two_meals) }}</dt><dd>{% if h.price_two %}{{ h.price_two.price_jpy | money(h.price_two.currency) }}{{ '+' if h.price_two.is_from_price }}{% else %}{{ T.unknown }}{% endif %}</dd></div>
-      <div><dt>{{ T.hut_opens_y.format(y=2026) if wait_next else T.l_booking_opens }}</dt><dd>{% if s and s.opens %}{{ s.opens }}{% else %}{{ T.unknown }}{% endif %}</dd></div>
+      <div><dt>{{ T.hut_opens_y.format(y=2026) if wait_next and not opens_next else T.l_booking_opens }}</dt><dd>{% if s and s.opens %}{{ s.opens }}{% else %}{{ T.unknown }}{% endif %}</dd></div>
     </dl>
     <div class="hut-sum-cta">
       {% if h.book_url %}<a class="btn btn-primary" href="{{ h.book_url }}" target="_blank" rel="noopener" data-track="official_site" data-hut="{{ h.id }}">{{ T.btn_book_lg }}</a>{% endif %}
@@ -307,7 +315,8 @@
 
   {#- よくある質問（答えは上の表と同じ値。分からない問いは出さない） -#}
   {% set qa = [] %}
-  {% if wait_next and s.opens %}{% set _ = qa.append({"q": T.faq_h_next_q.format(name=h.short or h.name), "a": T.faq_h_next_a.format(o=s.opens.rstrip('。.'))}) %}{% endif %}
+  {% if has_next %}{% set _ = qa.append({"q": T.faq_h_season_next_q.format(name=h.short or h.name), "a": T.faq_h_season_a.format(p=next_t, c=sn | conf_text)}) %}{% endif %}
+  {% if opens_next or (wait_next and s.opens) %}{% set _ = qa.append({"q": T.faq_h_next_q.format(name=h.short or h.name), "a": (T.faq_h_next_known if opens_next else T.faq_h_next_a).format(o=s.opens.rstrip('。.'))}) %}{% endif %}
   {% if period_t %}{% set _ = qa.append({"q": T.faq_h_season_q.format(name=h.short or h.name), "a": T.faq_h_season_a.format(p=period_t, c=s | conf_text)}) %}{% endif %}
   {% if ways_t %}{% set _ = qa.append({"q": T.faq_h_book_q.format(name=h.short or h.name), "a": (T.faq_h_book_req if s and s.reservation_required == 1 else '') ~ T.faq_h_book_a.format(w=ways_t) ~ (T.faq_h_opens.format(o=s.opens.rstrip('。.')) if s and s.opens else '')}) %}{% endif %}
   {% if ns.r %}{% set _ = qa.append({"q": T.faq_h_price_q.format(name=h.short or h.name), "a": T.faq_h_price_a.format(l=ns.r | join(T.list_sep))}) %}{% endif %}

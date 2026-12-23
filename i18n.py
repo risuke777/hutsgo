@@ -345,8 +345,19 @@ STRINGS = {
     # 2026 年の営業が終わり、2027 年はまだ確認できていない間（2026-12）。2027 年の値は推測で書かない（A1）
     "hut_title_wait":   ("{name}の2027年の予約・営業期間（2026年の実績つき）{where} | HutsGo",
                          "{name}: 2027 season and booking, with 2026 dates{where} | HutsGo"),
-    "hut_desc_wait":    ("の2027年の営業期間・予約開始は、まだ確認できていません。2026年の実績: 営業{p}。",
-                         ": 2027 dates and booking are not confirmed yet. In 2026 it was open {p}. "),
+    "hut_desc_wait":    ("の2027年の営業期間・予約開始は、まだ確認できていません。", ": 2027 dates and booking are not confirmed yet. "),
+    "hut_desc_was":     ("2026年の実績: 営業{p}。", "In 2026 it was open {p}. "),
+    # 2027 年分の予約の受付は分かっていて、営業日だけがまだの小屋
+    "hut_desc_wait_dates": ("の2027年の営業期間は、まだ確認できていません。", ": 2027 dates are not confirmed yet. "),
+    "hut_desc_opens_next": ("予約受付: {o}。", "Booking: {o}. "),
+    "hut_desc_price_2026": ("2026年の{l}{p}。", "2026 price, {l}: {p}. "),
+    # 2027 年の営業日が公式で分かっている小屋
+    "hut_title_next":   ("{name}の2027年の営業期間・予約{where} | HutsGo", "{name}: 2027 season dates and booking{where} | HutsGo"),
+    "hut_desc_next":    ("の2027年の営業は{p}。", " in 2027: {p}. "),
+    "next_from":        ("{d}から（閉める日は未確認）", "from {d} (closing date not confirmed)"),
+    "next_to":          ("{d}まで（開く日は未確認）", "until {d} (opening date not confirmed)"),
+    "faq_h_season_next_q": ("{name}の2027年の営業期間は？", "When is {name} open in 2027?"),
+    "faq_h_next_known": ("{o}。", "{o}."),
     "hut_desc_opens":   ("2026年の予約受付: {o}。", "2026 booking: {o}. "),
     # 英語版・日本の外の小屋の題（2026-12）。「rifugio 〇〇 mountain hut official website」型の検索が多い（Search Console 11/07〜12/04）。
     # HutsGo が公式サイトだと読めないよう「link」と書き、載っている連絡手段だけを並べる（A1）

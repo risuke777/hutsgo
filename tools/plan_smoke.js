@@ -557,6 +557,9 @@ const cardsOn = (d, day) => d.querySelectorAll(`.plan-day[data-day="${day}"] .pl
   // 2026-12-23: 1 分刻みのスライダーから位置を読み直して足し、1 コマの進みが丸めで消えて 54 本中 35 本が動かなかった
   const frameSrc = (/function frame\(ts\) \{[\s\S]*?\n    \}/.exec(trailMapJs) || [""])[0];
   ok("ルートの再生: 位置をスライダーから読み直さない・地図を読み終えるまで押せない", /pos \+ END \* dt/.test(frameSrc) && !/\+range\.value/.test(frameSrc) && /class="t3d-play" disabled/.test(trailHtml) && /btn\.disabled = range\.disabled = false/.test(trailMapJs));
+  const tier = read("huts/tierser_alpl_huette/index.html"), fir = read("huts/rifugio_firenze/index.html");
+  ok("2027 年の営業日が分かる小屋: 題・説明・質問に 2027 年が出る", /<title>[^<]*2027年の営業期間/.test(tier) && /name="description" content="[^"]*2027年の営業は/.test(tier) && /2027年の営業期間は？/.test(tier));
+  ok("2027 年分の受付が分かる小屋で「2027年の予約受付はまだ確認できていません」と書かない", !/2027年の予約受付はまだ確認できていません/.test(fir) && !/2026年の予約受付/.test(fir) && /2027年の予約はいつから/.test(fir));
   const flyRoutes = JSON.parse(read("lab/flyover/routes.json"));
   const og = flyRoutes.find((r) => r.id === "omote_ginza");
   ok("試作のルートデータ: 表銀座は登山道沿いの線と、座標のある小屋・登山口", og && og.traced && og.line.length > 100 && og.stops.length >= 6
